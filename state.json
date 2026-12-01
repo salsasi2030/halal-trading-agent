@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-01",
-  "dt_new_today": 14,
+  "dt_new_today": 15,
   "last_entry_day": "2026-11-20",
   "positions": {
     "A": {
@@ -15,6 +15,16 @@
       "setup": "ارتداد VWAP",
       "stop": 180.0016,
       "target": 184.6061
+    },
+    "BBY": {
+      "atr": 3.6494,
+      "entry": 103.14,
+      "entry_date": "2026-12-01",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 101.6802,
+      "target": 104.9647
     },
     "CRL": {
       "atr": 14.3527,
@@ -127,7 +137,9 @@
       "target": 222.9651
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-01T19:05:03.850677+00:00"
+  ],
   "stopped_today": [
     "BIIB",
     "GPC",
