@@ -38,17 +38,6 @@
       "stop": 344.9649,
       "target": 357.8824
     },
-    "CTAS": {
-      "atr": 4.3869,
-      "entry": 225.844,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 224.0892,
-      "target": 228.0375
-    },
     "FERG": {
       "atr": 7.8166,
       "entry": 259.93,
@@ -104,17 +93,6 @@
       "stop": 95.1508,
       "target": 100.963
     },
-    "RL": {
-      "atr": 11.6518,
-      "entry": 409.202,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 409.202,
-      "target": 415.0279
-    },
     "ROP": {
       "atr": 11.2023,
       "entry": 482.864,
@@ -145,6 +123,7 @@
     "BIIB",
     "GPC",
     "MKC",
-    "TYL"
+    "TYL",
+    "CTAS"
   ]
 }
