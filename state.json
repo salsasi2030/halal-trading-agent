@@ -29,13 +29,14 @@
     },
     "CTAS": {
       "atr": 4.3869,
-      "entry": 225.88,
+      "entry": 225.844,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 224.1252,
-      "target": 228.0734
+      "stop": 224.0892,
+      "target": 228.0375
     },
     "GOOGL": {
       "atr": 12.2043,
@@ -91,17 +92,6 @@
       "setup": "ارتداد VWAP",
       "stop": 215.9143,
       "target": 222.9651
-    },
-    "UNP": {
-      "atr": 6.0273,
-      "entry": 300.378,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 302.1445,
-      "target": 303.3916
     }
   },
   "recent_entries": [
