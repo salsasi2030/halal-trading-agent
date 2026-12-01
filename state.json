@@ -2,9 +2,29 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-01",
-  "dt_new_today": 0,
+  "dt_new_today": 3,
   "last_entry_day": "2026-11-20",
   "positions": {
+    "ANET": {
+      "atr": 12.7567,
+      "entry": 189.2,
+      "entry_date": "2026-12-01",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 184.0973,
+      "target": 195.5783
+    },
+    "CSX": {
+      "atr": 1.0741,
+      "entry": 51.525,
+      "entry_date": "2026-12-01",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 51.0954,
+      "target": 52.062
+    },
     "IR": {
       "atr": 2.7403,
       "entry": 84.578,
@@ -15,9 +35,23 @@
       "setup": "ارتداد VWAP",
       "stop": 85.5319,
       "target": 86.6332
+    },
+    "UNP": {
+      "atr": 6.0273,
+      "entry": 300.29,
+      "entry_date": "2026-12-01",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 297.8791,
+      "target": 303.3036
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-01T15:35:03.850706+00:00",
+    "2026-12-01T15:35:03.850706+00:00",
+    "2026-12-01T15:35:03.850706+00:00"
+  ],
   "stopped_today": [
     "BIIB",
     "GPC",
