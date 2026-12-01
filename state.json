@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 191.2787,
+      "stop": 192.2387,
       "target": 195.6544
     },
     "CRL": {
@@ -112,7 +112,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 404.5413,
+      "stop": 409.202,
       "target": 415.0279
     },
     "ROP": {
