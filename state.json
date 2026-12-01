@@ -18,13 +18,14 @@
     },
     "BBY": {
       "atr": 3.6494,
-      "entry": 103.14,
+      "entry": 103.122,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 101.6802,
-      "target": 104.9647
+      "stop": 101.6622,
+      "target": 104.9467
     },
     "CRL": {
       "atr": 14.3527,
@@ -133,7 +134,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 215.9143,
+      "stop": 219.048,
       "target": 222.9651
     }
   },
