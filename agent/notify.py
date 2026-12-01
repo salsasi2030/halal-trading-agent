@@ -93,3 +93,14 @@ def md_to_html(md: str) -> str:
             out.append(f"<p>{_inline(line)}</p>")
     flush_table()
     return f"<div {STYLE}>" + "\n".join(out) + "</div>"
+
+
+if __name__ == "__main__":   # بريد تجريبي: python -m agent.notify
+    import sys
+    if not enabled():
+        print("GMAIL_APP_PASSWORD غير موجود في أسرار المستودع.")
+        sys.exit(1)
+    ok = send("تجربة: تنبيهات المتداول الحلال تعمل",
+              "هذا بريد تجريبي من GitHub. إذا وصلك فالتنبيهات والتقرير اليومي سيصلانك تلقائياً.")
+    print("أُرسل البريد التجريبي." if ok else "فشل الإرسال — راجع كلمة مرور التطبيق.")
+    sys.exit(0 if ok else 1)

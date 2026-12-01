@@ -20,6 +20,10 @@ on:
         description: "قائمة الأسهم لمراجعة الأخبار؟"
         type: boolean
         default: false
+      test_email:
+        description: "إرسال بريد تجريبي فقط؟"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -27,7 +31,7 @@ permissions:
 
 concurrency:
   # الحلقة الرئيسية واحدة فقط؛ التقرير والقائمة لا ينتظرانها
-  group: trading-${{ (inputs.report && 'report') || (inputs.candidates && 'candidates') || (inputs.dry_run && 'dry') || 'loop' }}
+  group: trading-${{ (inputs.test_email && 'email') || (inputs.report && 'report') || (inputs.candidates && 'candidates') || (inputs.dry_run && 'dry') || 'loop' }}
   cancel-in-progress: false
 
 jobs:
@@ -61,7 +65,9 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPO_PRIVATE: ${{ github.event.repository.private }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          if [ "${{ inputs.test_email }}" = "true" ]; then
+            python -m agent.notify
+          elif [ "${{ inputs.dry_run }}" = "true" ]; then
             python -m agent.daytrade --dry-run
           elif [ "${{ inputs.candidates }}" = "true" ]; then
             python -m agent.daytrade --candidates
