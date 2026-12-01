@@ -23,7 +23,7 @@ from pathlib import Path
 
 import requests
 
-from . import config, state as st
+from . import config, notify, state as st
 from .broker import Broker
 from .daystrategy import daily_context, dt_check_exit, dt_meta, evaluate_intraday, market_ok
 from .news import red_flags
@@ -89,6 +89,18 @@ class Trader:
         self.notes: list[str] = []
         self.considered: list[str] = []
         self.last_scan = ""
+        self.alerted: set[str] = set()
+        self.session_ran = False
+        self.regime = ""
+
+    # ───────── التنبيهات ─────────
+    def alert(self, tag: str, headline: str, lines: list[str]) -> None:
+        """تنبيه بالبريد مرة واحدة لكل حدث في اليوم."""
+        if self.dry or self.report_only or tag in self.alerted:
+            return
+        self.alerted.add(tag)
+        body = headline + "\n" + "\n".join(lines) + "\nتأكد من السعر الحي قبل أي قرار. حساب تجريبي."
+        notify.send(f"تنبيه المتداول: {headline}", body)
 
     # ───────── تحضير اليوم (مرة واحدة) ─────────
     def prepare_day(self, today: str) -> None:
@@ -96,6 +108,7 @@ class Trader:
             return
         self.day = today
         self.notes, self.considered, self.news_checked = [], [], {}
+        self.alerted = set()
         stocks, source = load_stocks()
         ok = self.b.tradable(stocks + config.METALS)
         stocks = [s for s in stocks if ok.get(s)]
@@ -131,7 +144,10 @@ class Trader:
 
         acct = self.b.account()
         if acct.get("trading_blocked") or acct.get("account_blocked"):
+            self.alert(f"blocked:{today}", "الحساب موقوف من الوسيط", ["راجع حساب Alpaca."])
             return {"closed": True, "actions": ["⛔ الحساب موقوف من الوسيط."]}
+        if market_open and not self.report_only:
+            self.session_ran = True
 
         state = st.load()
         before = json.dumps(state, sort_keys=True)
@@ -184,6 +200,9 @@ class Trader:
                 pnl = (price - meta["entry"]) * float(p["qty"])
                 res = {} if self.dry else self.b.close(sym)
                 record(sym, "sell", f"{reason} (ربح/خسارة ≈ ${pnl:+,.2f})", res, qty=p["qty"])
+                if config.ALERT_ON_STOP and reason.startswith("وقف خسارة"):
+                    self.alert(f"stop:{k_}:{today}", f"{sym} ضرب وقف الخسارة وبيع",
+                               [f"{reason}", f"الخسارة التقريبية: ${pnl:+,.2f}"])
                 freed += mv
                 state["positions"].pop(k_, None)
                 del positions[k_]
@@ -226,6 +245,11 @@ class Trader:
         spy_ctx = self.daily.get(config.MARKET_INDEX)
         spy_chg = (spy5[-1].c / spy_ctx["prev_close"] - 1) if spy5 and spy_ctx else 0.0
         self.regime = regime
+        if spy_chg <= config.ALERT_SPY_DROP:
+            self.alert(f"spy:{today}", f"هبوط السوق {spy_chg:.1%} اليوم",
+                       [f"مؤشر S&P 500 (SPY) منخفض {spy_chg:.1%} عن إغلاق أمس.",
+                        "المتداول يوقف الأسهم الجديدة تلقائياً إذا ضعف السوق؛ الصفقات المفتوحة تُدار بوقفها.",
+                        "خياراتك: الإبقاء والاعتماد على الوقف، أو إغلاق ما تراه يدوياً."])
 
         signals = []
         for s in self.universe:
@@ -357,6 +381,15 @@ def redispatch() -> None:
                   json={"ref": "main"}, timeout=30)
 
 
+def email_daily_report(now: dt.datetime) -> bool:
+    """يرسل latest_report.md بالبريد (مرة بعد إغلاق الجلسة)."""
+    if not (config.DAILY_EMAIL and notify.enabled() and REPORT_MD.exists()):
+        return False
+    md = REPORT_MD.read_text(encoding="utf-8")
+    today = st.today_ny(now)
+    return notify.send(f"تقرير المتداول الحلال — {today}", md, notify.md_to_html(md))
+
+
 def candidates(b: Broker, now: dt.datetime) -> None:
     today = st.today_ny(now)
     stocks, source = load_stocks()
@@ -436,6 +469,8 @@ def main() -> None:
     except Exception:  # noqa: BLE001
         pass
     git_save(f"Session end {dt.datetime.now(dt.timezone.utc):%Y-%m-%d}")
+    if t.session_ran:   # تقرير نهاية الجلسة بالبريد
+        email_daily_report(dt.datetime.now(dt.timezone.utc))
 
 
 if __name__ == "__main__":

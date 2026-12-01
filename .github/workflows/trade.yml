@@ -2,8 +2,10 @@ name: Halal Trading Agent
 
 on:
   schedule:
-    # احتياط فقط — التشغيل الأساسي من مهمة Claude المجدولة كل ساعة (جدول GitHub غير مضمون).
-    - cron: "40 13,14 * * 1-5"
+    # بدء الحلقة من GitHub نفسه كل 15 دقيقة خلال ساعات الجلسة (UTC) — بلا استهلاك من رصيد Claude.
+    # جدول GitHub قد يتأخر، لذلك تكرار المحاولة؛ إذا كانت الحلقة تعمل ينتظر التشغيل الجديد في الطابور
+    # ثم يجد السوق مغلقاً وينتهي فوراً (المستودع عام: الدقائق مجانية).
+    - cron: "5,20,35,50 13-20 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -55,6 +57,8 @@ jobs:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPO_PRIVATE: ${{ github.event.repository.private }}
         run: |
           if [ "${{ inputs.dry_run }}" = "true" ]; then

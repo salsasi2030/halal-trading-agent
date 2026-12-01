@@ -189,3 +189,19 @@ def test_old_swing_positions_are_closed(sandbox):
     dtm.Trader(fb).run_once(NOW)
     assert ("sell", "TWLO") in fb.orders
     assert "TWLO" not in json.loads(st.STATE_FILE.read_text())["positions"]
+
+
+def test_stop_loss_sends_one_alert(sandbox, monkeypatch):
+    from agent import notify
+    sent = []
+    monkeypatch.setattr(notify, "send", lambda s, t, h=None: sent.append(s) or True)
+    st.save({"anchor_equity": 100000, "dt_day": "2026-11-23", "dt_new_today": 0,
+             "positions": {"BBB": {**dt_meta(100.0, 2.0, "اختراق الافتتاح", "2026-11-23"), "filled": True}}})
+    fb = FakeBroker()
+    fb.pos = {"BBB": {"symbol": "BBB", "qty": "1", "market_value": "98", "current_price": "98.5",
+                      "avg_entry_price": "100", "unrealized_plpc": "-0.015"}}
+    t = dtm.Trader(fb)
+    t.run_once(NOW)
+    assert ("sell", "BBB") in fb.orders
+    assert len([s for s in sent if "BBB" in s]) == 1
+    assert t.session_ran is True
