@@ -16,17 +16,6 @@
       "stop": 180.0016,
       "target": 184.6061
     },
-    "ANET": {
-      "atr": 12.7567,
-      "entry": 189.276,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 192.2387,
-      "target": 195.6544
-    },
     "CRL": {
       "atr": 14.3527,
       "entry": 350.706,
