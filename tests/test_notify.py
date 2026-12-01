@@ -5,7 +5,6 @@ from agent import daytrade as dtm
 
 
 def test_send_is_noop_without_secrets(monkeypatch):
-    monkeypatch.delenv("GMAIL_USER", raising=False)
     monkeypatch.delenv("GMAIL_APP_PASSWORD", raising=False)
     assert notify.enabled() is False
     assert notify.send("x", "y") is False
@@ -40,5 +39,5 @@ def test_no_alert_in_dry_or_report(monkeypatch):
 
 
 def test_daily_email_skipped_without_secrets(monkeypatch):
-    monkeypatch.delenv("GMAIL_USER", raising=False)
+    monkeypatch.delenv("GMAIL_APP_PASSWORD", raising=False)
     assert dtm.email_daily_report(dt.datetime.now(dt.timezone.utc)) is False

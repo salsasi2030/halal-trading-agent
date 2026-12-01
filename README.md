@@ -53,6 +53,5 @@
 - **تنبيهات فورية:** ضرب وقف الخسارة، هبوط SPY أكثر من 1.5%، إيقاف الحساب — مرة واحدة لكل حدث في اليوم.
 - **تقرير نهاية الجلسة:** يُرسل `latest_report.md` بالبريد بعد الإغلاق.
 - **التفعيل:** أضف في Settings ← Secrets and variables ← Actions:
-  - `GMAIL_USER` = عنوان Gmail
-  - `GMAIL_APP_PASSWORD` = كلمة مرور تطبيق من myaccount.google.com/apppasswords (تتطلب التحقق بخطوتين)
+  - `GMAIL_APP_PASSWORD` = كلمة مرور تطبيق من myaccount.google.com/apppasswords (تتطلب التحقق بخطوتين). المرسِل الافتراضي salsasi2030@gmail.com، ويمكن تغييره بسر `GMAIL_USER`
 - الإعدادات في `agent/config.py` قسم «التنبيهات بالبريد». بدون الأسرار لا يُرسل شيء ولا يتأثر التداول.

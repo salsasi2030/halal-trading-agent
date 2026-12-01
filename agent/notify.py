@@ -1,9 +1,9 @@
 """التنبيهات والتقرير اليومي بالبريد — من الكود مباشرة، بلا ذكاء اصطناعي.
 
 يعمل فقط إذا أُضيف في GitHub Secrets:
-  GMAIL_USER          عنوان Gmail المرسِل
   GMAIL_APP_PASSWORD  كلمة مرور التطبيق (App Password) من إعدادات حساب Google
-  ALERT_TO            (اختياري) المستلم، والافتراضي هو GMAIL_USER
+  GMAIL_USER          (اختياري) عنوان Gmail المرسِل، والافتراضي DEFAULT_EMAIL
+  ALERT_TO            (اختياري) المستلم، والافتراضي هو المرسِل
 بدونها لا يُرسل شيء ولا يتوقف المتداول.
 """
 
@@ -17,18 +17,21 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 
+DEFAULT_EMAIL = "salsasi2030@gmail.com"
+
 STYLE = 'dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:14px;line-height:1.7"'
 
 
 def enabled() -> bool:
-    return bool(os.environ.get("GMAIL_USER") and os.environ.get("GMAIL_APP_PASSWORD"))
+    return bool(os.environ.get("GMAIL_APP_PASSWORD"))
 
 
 def send(subject: str, text: str, html_body: str | None = None) -> bool:
     """يرسل بريداً؛ يعيد True عند النجاح. أي خطأ يُطبع ولا يوقف التشغيل."""
     if not enabled():
         return False
-    user, pwd = os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"]
+    user = os.environ.get("GMAIL_USER") or DEFAULT_EMAIL
+    pwd = os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")
     to = os.environ.get("ALERT_TO") or user
     msg = MIMEMultipart("alternative")
     msg["Subject"], msg["From"], msg["To"] = subject, user, to
