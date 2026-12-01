@@ -51,13 +51,14 @@
     },
     "RL": {
       "atr": 11.6518,
-      "entry": 408.87,
+      "entry": 409.202,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 404.2093,
-      "target": 414.6959
+      "stop": 404.5413,
+      "target": 415.0279
     },
     "ROP": {
       "atr": 11.2023,
@@ -72,13 +73,14 @@
     },
     "TEL": {
       "atr": 7.8342,
-      "entry": 218.9,
+      "entry": 219.048,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 215.7663,
-      "target": 222.8171
+      "stop": 215.9143,
+      "target": 222.9651
     },
     "UNP": {
       "atr": 6.0273,
@@ -88,7 +90,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 301.7945,
+      "stop": 302.1445,
       "target": 303.3916
     }
   },
