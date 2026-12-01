@@ -5,39 +5,6 @@
   "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "BIIB": {
-      "atr": 7.548,
-      "entry": 262.102,
-      "entry_date": "2026-11-27",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 258.328,
-      "target": 267.763
-    },
-    "FTNT": {
-      "atr": 7.071,
-      "entry": 135.77,
-      "entry_date": "2026-11-27",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 135.77,
-      "target": 141.0733
-    },
-    "GPC": {
-      "atr": 3.2989,
-      "entry": 124.494,
-      "entry_date": "2026-11-27",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 122.8445,
-      "target": 126.9682
-    },
     "IR": {
       "atr": 2.7403,
       "entry": 84.578,
@@ -46,30 +13,15 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 83.2079,
+      "stop": 85.2119,
       "target": 86.6332
-    },
-    "MKC": {
-      "atr": 1.6978,
-      "entry": 50.278,
-      "entry_date": "2026-11-27",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 49.4291,
-      "target": 51.5513
-    },
-    "TYL": {
-      "atr": 12.3137,
-      "entry": 423.892,
-      "entry_date": "2026-11-27",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 417.7351,
-      "target": 433.1273
     }
-  }
+  },
+  "recent_entries": [],
+  "stopped_today": [
+    "BIIB",
+    "GPC",
+    "MKC",
+    "TYL"
+  ]
 }
