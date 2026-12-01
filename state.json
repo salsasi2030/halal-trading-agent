@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-01",
-  "dt_new_today": 13,
+  "dt_new_today": 14,
   "last_entry_day": "2026-11-20",
   "positions": {
     "A": {
@@ -48,6 +48,16 @@
       "setup": "ارتداد VWAP",
       "stop": 224.0892,
       "target": 228.0375
+    },
+    "FERG": {
+      "atr": 7.8166,
+      "entry": 259.78,
+      "entry_date": "2026-12-01",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 256.6533,
+      "target": 263.6883
     },
     "GOOGL": {
       "atr": 12.2043,
@@ -128,7 +138,8 @@
     }
   },
   "recent_entries": [
-    "2026-12-01T17:45:03.850676+00:00"
+    "2026-12-01T17:45:03.850676+00:00",
+    "2026-12-01T18:05:03.850676+00:00"
   ],
   "stopped_today": [
     "BIIB",
