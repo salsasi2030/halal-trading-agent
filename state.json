@@ -7,13 +7,14 @@
   "positions": {
     "A": {
       "atr": 5.1161,
-      "entry": 181.965,
+      "entry": 182.048,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 179.9186,
-      "target": 184.523
+      "stop": 180.0016,
+      "target": 184.6061
     },
     "ANET": {
       "atr": 12.7567,
@@ -23,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 184.1733,
+      "stop": 189.276,
       "target": 195.6544
     },
     "CRL": {
@@ -72,13 +73,14 @@
     },
     "RDDT": {
       "atr": 6.4581,
-      "entry": 97.67,
+      "entry": 97.734,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 95.0868,
-      "target": 100.899
+      "stop": 95.1508,
+      "target": 100.963
     },
     "RL": {
       "atr": 11.6518,
