@@ -16,37 +16,16 @@
       "stop": 184.1733,
       "target": 195.6544
     },
-    "CSX": {
-      "atr": 1.0741,
-      "entry": 51.508,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 51.7652,
-      "target": 52.0451
-    },
     "GOOGL": {
       "atr": 12.2043,
-      "entry": 298.34,
+      "entry": 298.244,
       "entry_date": "2026-12-01",
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 293.4583,
-      "target": 304.4421
-    },
-    "IR": {
-      "atr": 2.7403,
-      "entry": 84.578,
-      "entry_date": "2026-11-27",
       "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 85.9319,
-      "target": 86.6332
+      "stop": 293.3623,
+      "target": 304.3462
     },
     "UNP": {
       "atr": 6.0273,
