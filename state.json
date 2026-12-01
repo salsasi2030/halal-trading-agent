@@ -29,23 +29,25 @@
     },
     "JCI": {
       "atr": 5.2809,
-      "entry": 142.35,
+      "entry": 142.4,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 140.2377,
-      "target": 144.9904
+      "stop": 140.2876,
+      "target": 145.0404
     },
     "ROP": {
       "atr": 11.2023,
-      "entry": 483.1,
+      "entry": 482.864,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 478.6191,
-      "target": 488.7012
+      "stop": 478.3831,
+      "target": 488.4651
     },
     "UNP": {
       "atr": 6.0273,
@@ -55,7 +57,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 300.378,
+      "stop": 301.3245,
       "target": 303.3916
     }
   },
