@@ -7,23 +7,25 @@
   "positions": {
     "ANET": {
       "atr": 12.7567,
-      "entry": 189.2,
+      "entry": 189.276,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 184.0973,
-      "target": 195.5783
+      "stop": 184.1733,
+      "target": 195.6544
     },
     "CSX": {
       "atr": 1.0741,
-      "entry": 51.525,
+      "entry": 51.508,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 51.0954,
-      "target": 52.062
+      "stop": 51.0784,
+      "target": 52.0451
     },
     "IR": {
       "atr": 2.7403,
@@ -33,18 +35,19 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 85.5319,
+      "stop": 85.6619,
       "target": 86.6332
     },
     "UNP": {
       "atr": 6.0273,
-      "entry": 300.29,
+      "entry": 300.378,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 297.8791,
-      "target": 303.3036
+      "stop": 297.9671,
+      "target": 303.3916
     }
   },
   "recent_entries": [
