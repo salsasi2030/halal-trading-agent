@@ -1,0 +1,55 @@
+name: Crypto Trader
+
+on:
+  schedule:
+    # العملات الرقمية تتداول 24 ساعة: محاولة كل 15 دقيقة؛ إذا كانت الحلقة تعمل ينتظر التشغيل الجديد
+    # في الطابور ثم يبدأ بعد انتهائها (وهي تعيد تشغيل نفسها كل 5:45 ساعة).
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "تجربة بدون أوامر؟"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: crypto-${{ (inputs.dry_run && 'dry') || 'loop' }}
+  cancel-in-progress: false
+
+jobs:
+  crypto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install -r requirements.txt pytest
+
+      - name: Tests
+        run: python -m pytest -q tests/test_crypto.py
+
+      - name: Git identity
+        run: |
+          git config user.name "halal-trading-agent"
+          git config user.email "actions@users.noreply.github.com"
+
+      - name: Run crypto trader
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m agent.cryptotrade --dry-run
+          else
+            python -m agent.cryptotrade --loop
+          fi

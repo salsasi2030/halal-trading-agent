@@ -157,11 +157,19 @@ class Trader:
         state.setdefault("positions", {})
         if state.get("dt_day") != today:
             state["dt_day"], state["dt_new_today"] = today, 0
+            state["stopped_today"], state["recent_entries"] = [], []
 
-        positions = self.b.positions()
-        invested = sum(float(p["market_value"]) for p in positions.values())
+        all_positions = self.b.positions()
+        crypto_keys = {key(c) for c in config.CRYPTO_TRADE + config.CRYPTO}
+        # العملات الرقمية يديرها متداول مستقل (agent/cryptotrade.py) — لا نلمسها هنا
+        positions = {k: p for k, p in all_positions.items()
+                     if k not in crypto_keys and p.get("asset_class") != "crypto"}
+        crypto_mv = sum(float(p["market_value"]) for k, p in all_positions.items() if k not in positions)
+        invested = sum(float(p["market_value"]) for p in all_positions.values())
         equity = config.BUDGET_USD + (equity_acct - state["anchor_equity"])
-        cash = max(0.0, min(equity - invested, float(acct["cash"])))
+        crypto_reserve = max(0.0, config.CRYPTO_BUDGET_USD - crypto_mv)   # نقد محجوز للعملات الرقمية
+        cash = max(0.0, min(equity - invested - crypto_reserve, float(acct["cash"])))
+        self.crypto_mv = crypto_mv
 
         actions, rows = [], []
 
@@ -200,6 +208,8 @@ class Trader:
                 pnl = (price - meta["entry"]) * float(p["qty"])
                 res = {} if self.dry else self.b.close(sym)
                 record(sym, "sell", f"{reason} (ربح/خسارة ≈ ${pnl:+,.2f})", res, qty=p["qty"])
+                if reason.startswith("وقف خسارة"):
+                    state.setdefault("stopped_today", []).append(sym)
                 if config.ALERT_ON_STOP and reason.startswith("وقف خسارة"):
                     self.alert(f"stop:{k_}:{today}", f"{sym} ضرب وقف الخسارة وبيع",
                                [f"{reason}", f"الخسارة التقريبية: ${pnl:+,.2f}"])
@@ -219,8 +229,12 @@ class Trader:
         if want_scan:
             self.last_scan = scan_slot
             self.prepare_day(today)
+            recent = [t for t in state.get("recent_entries", [])
+                      if now - dt.datetime.fromisoformat(t) < dt.timedelta(minutes=30)]
+            state["recent_entries"] = recent
             slots = min(config.DT_MAX_OPEN - len(positions),
-                        config.DT_MAX_NEW_PER_DAY - state["dt_new_today"])
+                        config.DT_MAX_NEW_PER_DAY - state["dt_new_today"],
+                        config.DT_MAX_NEW_PER_30MIN - len(recent))
             if (slots > 0 and config.DT_ENTRY_START <= hhmm <= config.DT_ENTRY_END
                     and today not in config.FOMC_DECISION_DATES
                     and not self.review.get("block_new_entries")) or self.dry:
@@ -254,6 +268,8 @@ class Trader:
         signals = []
         for s in self.universe:
             if key(s) in positions or s in self.blocked:
+                continue
+            if config.NO_REENTRY_AFTER_STOP and s in state.get("stopped_today", []):
                 continue
             if not healthy and s in self.stocks:
                 continue
@@ -289,6 +305,7 @@ class Trader:
             if not self.dry and res.get("id"):
                 state["positions"][key(sig.symbol)] = dt_meta(sig.price, sig.atr_d, sig.setup, today)
                 state["dt_new_today"] += 1
+                state.setdefault("recent_entries", []).append(now.isoformat())
             available -= size
             bought += 1
         return out
@@ -332,6 +349,15 @@ class Trader:
                         amt = f"${float(r['notional_usd']):,.2f}" if r["notional_usd"] else f"{r['qty']} وحدة"
                         todays.append(f"- {side} **{r['symbol']}** {amt} — {r['reason']}")
         lines += ["", "## صفقات اليوم"] + (todays or ["- لا صفقات بعد."])
+        crypto_today = []
+        cpath = ROOT / "crypto_trades.csv"
+        if cpath.exists():
+            import csv
+            with cpath.open(encoding="utf-8") as f:
+                crypto_today = [r for r in csv.DictReader(f) if r["date_utc"][:10] == now.strftime("%Y-%m-%d")]
+        lines += ["", "## العملات الرقمية (BTC / ETH)",
+                  f"- المستثمر الآن: ${getattr(self, 'crypto_mv', 0.0):,.2f} من ${config.CRYPTO_BUDGET_USD:,.0f} · "
+                  f"عمليات اليوم: {len(crypto_today)} — التفاصيل في `crypto_report.md`"]
         if self.considered:
             lines += ["", "## قرارات اليوم"] + self.considered[-12:]
         notes = list(self.notes)

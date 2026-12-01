@@ -69,6 +69,14 @@ class Broker:
                           timeframe=timeframe, full_time=True, feed="iex")
         return out
 
+    def crypto_bars(self, symbols: list[str], start_iso: str,
+                    timeframe: str = "5Min") -> dict[str, list[tuple[str, Bar]]]:
+        """شموع العملات الرقمية (تتداول 24 ساعة)."""
+        out: dict[str, list[tuple[str, Bar]]] = {}
+        self._collect(out, "/v1beta3/crypto/us/bars", symbols, start_iso,
+                      timeframe=timeframe, full_time=True)
+        return out
+
     def _collect(self, out, path, symbols, start, timeframe="1Day", full_time=False, **extra):
         token = None
         while True:

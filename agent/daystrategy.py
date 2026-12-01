@@ -75,7 +75,7 @@ def evaluate_intraday(symbol: str, bars: list[Bar], ctx: dict, hhmm: str,
     # 1) اختراق نطاق الافتتاح (أول 15 دقيقة)
     n = config.DT_ORB_BARS
     or_high = max(b.h for b in bars[:n])
-    if (hhmm <= config.DT_ORB_END and len(bars) > n and price > or_high and prev.c <= or_high
+    if (hhmm <= config.DT_ORB_END and len(bars) > n and day_change > 0 and price > or_high and prev.c <= or_high
             and closes_strong(last, 0.7) and vol_ratio >= config.DT_VOLUME_RATIO):
         return DaySignal(symbol, "اختراق الافتتاح", 10 + rs + vol_ratio, price, a,
                          f"اخترق قمة أول 15 دقيقة ({or_high:.2f}) بحجم {vol_ratio:.1f}× وإغلاق قوي، "

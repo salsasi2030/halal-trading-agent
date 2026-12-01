@@ -71,16 +71,20 @@ def test_daily_context():
 # ───────── الخروج ─────────
 
 def test_dt_exits_and_trailing():
-    m = dt_meta(100, 2, "اختراق الافتتاح", "2026-11-23")
-    assert m["stop"] == 99 and m["target"] == 101.5
-    assert "وقف خسارة" in dt_check_exit(m, 98.9, 0)[0]
-    assert "الهدف" in dt_check_exit(m, 101.6, 0)[0]
-    assert "المدة" in dt_check_exit(m, 100.2, config.DT_MAX_HOLD_DAYS)[0]
-    r, m2 = dt_check_exit(m, 100.85, 0)          # +0.425 ATR → الوقف لسعر الدخول
+    a = 2.0
+    m = dt_meta(100, a, "اختراق الافتتاح", "2026-11-23")
+    assert m["stop"] == pytest.approx(100 - config.DT_STOP_ATR * a)
+    assert m["target"] == pytest.approx(100 + config.DT_TARGET_ATR * a)
+    assert "وقف خسارة" in dt_check_exit(m, m["stop"] - 0.01, 0)[0]
+    assert "الهدف" in dt_check_exit(m, m["target"] + 0.01, 0)[0]
+    assert "المدة" in dt_check_exit(m, 100.05, config.DT_MAX_HOLD_DAYS)[0]
+    be = 100 + (config.DT_BREAKEVEN_ATR + 0.02) * a
+    r, m2 = dt_check_exit(m, be, 0)                       # الوقف لسعر الدخول
     assert r is None and m2["stop"] == 100
-    r, m3 = dt_check_exit(m2, 101.3, 0)          # +0.65 ATR → وقف متحرك
-    assert r is None and m3["stop"] == pytest.approx(101.3 - 0.7)
-    assert "ربح محمي" in dt_check_exit(m3, 100.5, 0)[0]
+    tr = 100 + (config.DT_TRAIL_START_ATR + 0.05) * a
+    r, m3 = dt_check_exit(m2, tr, 0)                      # وقف متحرك
+    assert r is None and m3["stop"] == pytest.approx(tr - config.DT_TRAIL_ATR * a)
+    assert "ربح محمي" in dt_check_exit(m3, m3["stop"] - 0.01, 0)[0]
 
 
 # ───────── الحلقة كاملة مع وسيط وهمي ─────────
@@ -205,3 +209,32 @@ def test_stop_loss_sends_one_alert(sandbox, monkeypatch):
     assert ("sell", "BBB") in fb.orders
     assert len([s for s in sent if "BBB" in s]) == 1
     assert t.session_ran is True
+
+
+def test_no_reentry_after_stop_and_pacing(sandbox):
+    st.save({"anchor_equity": 100000, "dt_day": "2026-11-23", "dt_new_today": 0,
+             "stopped_today": ["AAA"], "recent_entries": [], "positions": {}})
+    fb = FakeBroker()
+    dtm.Trader(fb).run_once(NOW)
+    assert not any(o[0] == "buy" for o in fb.orders)          # ضرب الوقف اليوم → لا عودة
+    st.save({"anchor_equity": 100000, "dt_day": "2026-11-23", "dt_new_today": 3, "stopped_today": [],
+             "recent_entries": [(NOW - dt.timedelta(minutes=m)).isoformat() for m in (5, 10, 20)],
+             "positions": {}})
+    fb2 = FakeBroker()
+    dtm.Trader(fb2).run_once(NOW)
+    assert not any(o[0] == "buy" for o in fb2.orders)         # 3 صفقات خلال نصف ساعة → انتظار
+
+
+def test_orb_requires_up_day():
+    bars = opening() + [Bar(100.5, 101, 100.3, 100.8, 1000), Bar(100.8, 102.1, 100.7, 102.0, 3000)]
+    down_ctx = {**CTX, "prev_close": 103.0, "sma20": 95.0}    # السهم تحت إغلاق أمس
+    sig = evaluate_intraday("AAA", bars, down_ctx, "10:05")
+    assert sig is None or sig.setup != "اختراق الافتتاح"
+
+
+def test_stock_loop_ignores_crypto_positions(sandbox):
+    fb = FakeBroker()
+    fb.pos = {"BTCUSD": {"symbol": "BTCUSD", "qty": "0.001", "market_value": "40", "current_price": "1",
+                         "avg_entry_price": "90000", "unrealized_plpc": "-0.9", "asset_class": "crypto"}}
+    dtm.Trader(fb).run_once(NOW)
+    assert not any(o[0] == "sell" for o in fb.orders)
