@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 51.0784,
+      "stop": 51.6952,
       "target": 52.0451
     },
     "IR": {
@@ -35,7 +35,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 85.6619,
+      "stop": 85.9319,
       "target": 86.6332
     },
     "UNP": {
