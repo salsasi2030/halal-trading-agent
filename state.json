@@ -51,13 +51,14 @@
     },
     "FERG": {
       "atr": 7.8166,
-      "entry": 259.78,
+      "entry": 259.93,
       "entry_date": "2026-12-01",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 256.6533,
-      "target": 263.6883
+      "stop": 256.8034,
+      "target": 263.8383
     },
     "GOOGL": {
       "atr": 12.2043,
@@ -67,7 +68,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 293.3623,
+      "stop": 298.244,
       "target": 304.3462
     },
     "HAL": {
@@ -138,7 +139,6 @@
     }
   },
   "recent_entries": [
-    "2026-12-01T17:45:03.850676+00:00",
     "2026-12-01T18:05:03.850676+00:00"
   ],
   "stopped_today": [
