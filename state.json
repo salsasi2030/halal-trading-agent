@@ -27,17 +27,6 @@
       "stop": 101.6622,
       "target": 104.9467
     },
-    "CRL": {
-      "atr": 14.3527,
-      "entry": 350.706,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 344.9649,
-      "target": 357.8824
-    },
     "FERG": {
       "atr": 7.8166,
       "entry": 259.93,
@@ -116,14 +105,13 @@
       "target": 222.9651
     }
   },
-  "recent_entries": [
-    "2026-12-01T19:05:03.850677+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "BIIB",
     "GPC",
     "MKC",
     "TYL",
-    "CTAS"
+    "CTAS",
+    "CRL"
   ]
 }
