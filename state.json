@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 189.276,
+      "stop": 191.2787,
       "target": 195.6544
     },
     "CRL": {
@@ -138,9 +138,7 @@
       "target": 222.9651
     }
   },
-  "recent_entries": [
-    "2026-12-01T18:05:03.850676+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "BIIB",
     "GPC",
