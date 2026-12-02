@@ -7,13 +7,14 @@
   "positions": {
     "EW": {
       "atr": 2.4342,
-      "entry": 105.355,
+      "entry": 105.376,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 104.3813,
-      "target": 106.5721
+      "stop": 104.4023,
+      "target": 106.5931
     },
     "FERG": {
       "atr": 7.8166,
@@ -28,13 +29,14 @@
     },
     "ITW": {
       "atr": 5.8344,
-      "entry": 286.64,
+      "entry": 286.608,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 284.3062,
-      "target": 289.5572
+      "stop": 284.2742,
+      "target": 289.5252
     },
     "JCI": {
       "atr": 5.2809,
@@ -49,13 +51,14 @@
     },
     "NSC": {
       "atr": 6.5782,
-      "entry": 335.7,
+      "entry": 335.918,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 333.0687,
-      "target": 338.9891
+      "stop": 333.2867,
+      "target": 339.2071
     },
     "RDDT": {
       "atr": 6.4581,
