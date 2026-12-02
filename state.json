@@ -16,17 +16,6 @@
       "stop": 348.3489,
       "target": 355.2049
     },
-    "APD": {
-      "atr": 5.7122,
-      "entry": 319.31,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 320.8976,
-      "target": 322.1661
-    },
     "DXCM": {
       "atr": 2.8637,
       "entry": 85.768,
