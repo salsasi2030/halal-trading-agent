@@ -84,13 +84,14 @@
     },
     "PWR": {
       "atr": 35.5932,
-      "entry": 681.59,
+      "entry": 681.582,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 667.3527,
-      "target": 699.3866
+      "stop": 667.3447,
+      "target": 699.3786
     },
     "RDDT": {
       "atr": 6.4581,
