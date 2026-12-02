@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 320.7476,
+      "stop": 320.8976,
       "target": 322.1661
     },
     "DXCM": {
