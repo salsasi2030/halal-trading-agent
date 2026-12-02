@@ -7,13 +7,14 @@
   "positions": {
     "AAPL": {
       "atr": 7.6177,
-      "entry": 351.43,
+      "entry": 351.396,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 348.3829,
-      "target": 355.2388
+      "stop": 348.3489,
+      "target": 355.2049
     },
     "APD": {
       "atr": 5.7122,
@@ -23,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 319.31,
+      "stop": 320.5876,
       "target": 322.1661
     },
     "DXCM": {
