@@ -29,13 +29,14 @@
     },
     "ECL": {
       "atr": 6.0301,
-      "entry": 311.24,
+      "entry": 311.242,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 308.828,
-      "target": 314.255
+      "stop": 308.83,
+      "target": 314.257
     },
     "EW": {
       "atr": 2.4342,
