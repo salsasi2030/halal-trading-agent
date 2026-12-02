@@ -68,7 +68,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 786.6848,
+      "stop": 806.848,
       "target": 832.0519
     },
     "ITW": {
