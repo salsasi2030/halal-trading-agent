@@ -1,8 +1,8 @@
 {
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
-  "dt_day": "2026-12-01",
-  "dt_new_today": 15,
+  "dt_day": "2026-12-02",
+  "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
     "BBY": {
@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 101.6622,
+      "stop": 104.1201,
       "target": 104.9467
     },
     "FERG": {
@@ -26,17 +26,6 @@
       "setup": "ارتداد VWAP",
       "stop": 256.8034,
       "target": 263.8383
-    },
-    "GOOGL": {
-      "atr": 12.2043,
-      "entry": 298.244,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 298.244,
-      "target": 304.3462
     },
     "HAL": {
       "atr": 1.0408,
@@ -71,17 +60,6 @@
       "stop": 95.1508,
       "target": 100.963
     },
-    "ROP": {
-      "atr": 11.2023,
-      "entry": 482.864,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 478.3831,
-      "target": 488.4651
-    },
     "TEL": {
       "atr": 7.8342,
       "entry": 219.048,
@@ -95,13 +73,5 @@
     }
   },
   "recent_entries": [],
-  "stopped_today": [
-    "BIIB",
-    "GPC",
-    "MKC",
-    "TYL",
-    "CTAS",
-    "CRL",
-    "A"
-  ]
+  "stopped_today": []
 }
