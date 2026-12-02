@@ -115,17 +115,6 @@
       "stop": 486.7956,
       "target": 496.5435
     },
-    "TEL": {
-      "atr": 7.8342,
-      "entry": 219.048,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 219.048,
-      "target": 222.9651
-    },
     "WAT": {
       "atr": 13.9287,
       "entry": 484.008,
