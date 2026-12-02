@@ -82,17 +82,6 @@
       "stop": 142.4,
       "target": 145.0404
     },
-    "NSC": {
-      "atr": 6.5782,
-      "entry": 335.918,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 333.2867,
-      "target": 339.2071
-    },
     "RDDT": {
       "atr": 6.4581,
       "entry": 97.734,
@@ -140,6 +129,7 @@
   },
   "recent_entries": [],
   "stopped_today": [
-    "HAL"
+    "HAL",
+    "NSC"
   ]
 }
