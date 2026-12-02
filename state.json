@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-02",
-  "dt_new_today": 10,
+  "dt_new_today": 11,
   "last_entry_day": "2026-11-20",
   "positions": {
     "AAPL": {
@@ -26,6 +26,16 @@
       "setup": "ارتداد VWAP",
       "stop": 84.6225,
       "target": 87.1998
+    },
+    "ECL": {
+      "atr": 6.0301,
+      "entry": 311.24,
+      "entry_date": "2026-12-02",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 308.828,
+      "target": 314.255
     },
     "EW": {
       "atr": 2.4342,
@@ -127,7 +137,9 @@
       "target": 490.9724
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-02T19:50:31.649886+00:00"
+  ],
   "stopped_today": [
     "HAL",
     "NSC"
