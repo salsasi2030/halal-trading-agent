@@ -106,13 +106,14 @@
     },
     "ROP": {
       "atr": 10.8309,
-      "entry": 491.17,
+      "entry": 491.128,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 486.8376,
-      "target": 496.5855
+      "stop": 486.7956,
+      "target": 496.5435
     },
     "TEL": {
       "atr": 7.8342,
@@ -127,13 +128,14 @@
     },
     "WAT": {
       "atr": 13.9287,
-      "entry": 483.95,
+      "entry": 484.008,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 478.3785,
-      "target": 490.9144
+      "stop": 478.4365,
+      "target": 490.9724
     }
   },
   "recent_entries": [
