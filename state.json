@@ -5,17 +5,6 @@
   "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "BBY": {
-      "atr": 3.6494,
-      "entry": 103.122,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 104.1201,
-      "target": 104.9467
-    },
     "FERG": {
       "atr": 7.8166,
       "entry": 259.93,
