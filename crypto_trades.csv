@@ -1,0 +1,2 @@
+date_utc,symbol,side,notional_usd,qty,reason,order_id,status
+2026-12-02T13:00:05+00:00,BTC/USD,buy,40.0,,"ارتداد للمتوسط: اتجاه صاعد، لمس متوسط الساعتين (59,886.75) وارتد بشمعة خضراء",19791758-5594-476c-9864-bb709769dd63,pending_new
