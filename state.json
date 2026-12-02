@@ -2,9 +2,19 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-02",
-  "dt_new_today": 0,
+  "dt_new_today": 3,
   "last_entry_day": "2026-11-20",
   "positions": {
+    "EW": {
+      "atr": 2.4342,
+      "entry": 105.355,
+      "entry_date": "2026-12-02",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 104.3813,
+      "target": 106.5721
+    },
     "FERG": {
       "atr": 7.8166,
       "entry": 259.93,
@@ -16,6 +26,16 @@
       "stop": 256.8034,
       "target": 263.8383
     },
+    "ITW": {
+      "atr": 5.8344,
+      "entry": 286.64,
+      "entry_date": "2026-12-02",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 284.3062,
+      "target": 289.5572
+    },
     "JCI": {
       "atr": 5.2809,
       "entry": 142.4,
@@ -24,8 +44,18 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 140.2876,
+      "stop": 142.4,
       "target": 145.0404
+    },
+    "NSC": {
+      "atr": 6.5782,
+      "entry": 335.7,
+      "entry_date": "2026-12-02",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 333.0687,
+      "target": 338.9891
     },
     "RDDT": {
       "atr": 6.4581,
@@ -50,7 +80,11 @@
       "target": 222.9651
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-02T16:05:31.649863+00:00",
+    "2026-12-02T16:05:31.649863+00:00",
+    "2026-12-02T16:05:31.649863+00:00"
+  ],
   "stopped_today": [
     "HAL"
   ]
