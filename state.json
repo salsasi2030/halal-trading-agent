@@ -71,17 +71,6 @@
       "stop": 806.848,
       "target": 832.0519
     },
-    "ITW": {
-      "atr": 5.8344,
-      "entry": 286.608,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 284.2742,
-      "target": 289.5252
-    },
     "JCI": {
       "atr": 5.2809,
       "entry": 142.4,
@@ -141,6 +130,7 @@
   "recent_entries": [],
   "stopped_today": [
     "HAL",
-    "NSC"
+    "NSC",
+    "ITW"
   ]
 }
