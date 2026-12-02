@@ -7,23 +7,25 @@
   "positions": {
     "APD": {
       "atr": 5.7122,
-      "entry": 319.05,
+      "entry": 319.31,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 316.7651,
-      "target": 321.9061
+      "stop": 317.0251,
+      "target": 322.1661
     },
     "DXCM": {
       "atr": 2.8637,
-      "entry": 85.75,
+      "entry": 85.768,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 84.6045,
-      "target": 87.1818
+      "stop": 84.6225,
+      "target": 87.1998
     },
     "EW": {
       "atr": 2.4342,
@@ -49,13 +51,14 @@
     },
     "GEV": {
       "atr": 50.4079,
-      "entry": 807.065,
+      "entry": 806.848,
       "entry_date": "2026-12-02",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 786.9019,
-      "target": 832.2689
+      "stop": 786.6848,
+      "target": 832.0519
     },
     "ITW": {
       "atr": 5.8344,
