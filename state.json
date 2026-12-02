@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 320.5876,
+      "stop": 320.7476,
       "target": 322.1661
     },
     "DXCM": {
@@ -138,9 +138,7 @@
       "target": 490.9724
     }
   },
-  "recent_entries": [
-    "2026-12-02T18:45:31.649876+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "HAL",
     "NSC"
