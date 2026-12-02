@@ -1,16 +1,10 @@
 {
   "day": "2026-12-02",
-  "last_stop": {},
+  "last_stop": {
+    "BTCUSD": "2026-12-02T14:12:05+00:00"
+  },
   "new_today": 2,
   "positions": {
-    "BTCUSD": {
-      "entry": 59982.95,
-      "filled": true,
-      "opened": "2026-12-02T13:00:05+00:00",
-      "setup": "ارتداد للمتوسط",
-      "stop": 59383.1205,
-      "target": 60882.69425
-    },
     "ETHUSD": {
       "entry": 1680.497,
       "filled": true,
