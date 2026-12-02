@@ -16,17 +16,6 @@
       "stop": 256.8034,
       "target": 263.8383
     },
-    "HAL": {
-      "atr": 1.0408,
-      "entry": 33.108,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 32.6917,
-      "target": 33.6284
-    },
     "JCI": {
       "atr": 5.2809,
       "entry": 142.4,
@@ -62,5 +51,7 @@
     }
   },
   "recent_entries": [],
-  "stopped_today": []
+  "stopped_today": [
+    "HAL"
+  ]
 }
