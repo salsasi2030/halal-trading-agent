@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-03",
-  "dt_new_today": 12,
+  "dt_new_today": 13,
   "last_entry_day": "2026-11-20",
   "positions": {
     "ANET": {
@@ -37,6 +37,16 @@
       "setup": "ارتداد VWAP",
       "stop": 104.348,
       "target": 106.0893
+    },
+    "BIIB": {
+      "atr": 7.5458,
+      "entry": 295.74,
+      "entry_date": "2026-12-03",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 292.7217,
+      "target": 299.5129
     },
     "COR": {
       "atr": 7.9181,
@@ -128,7 +138,8 @@
     }
   },
   "recent_entries": [
-    "2026-12-03T18:55:02.496717+00:00"
+    "2026-12-03T18:55:02.496717+00:00",
+    "2026-12-03T19:05:02.496718+00:00"
   ],
   "stopped_today": [
     "AAPL",
