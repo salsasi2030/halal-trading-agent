@@ -40,13 +40,14 @@
     },
     "BIIB": {
       "atr": 7.5458,
-      "entry": 295.74,
+      "entry": 295.698,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 292.7217,
-      "target": 299.5129
+      "stop": 297.4908,
+      "target": 299.4709
     },
     "COR": {
       "atr": 7.9181,
@@ -67,7 +68,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 311.242,
+      "stop": 312.157,
       "target": 314.257
     },
     "FERG": {
