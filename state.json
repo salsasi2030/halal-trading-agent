@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 106.753,
+      "stop": 109.0575,
       "target": 110.0042
     },
     "ECL": {
