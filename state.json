@@ -2,9 +2,19 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-03",
-  "dt_new_today": 0,
+  "dt_new_today": 3,
   "last_entry_day": "2026-11-20",
   "positions": {
+    "CSCO": {
+      "atr": 3.6125,
+      "entry": 108.125,
+      "entry_date": "2026-12-03",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 106.68,
+      "target": 109.9313
+    },
     "ECL": {
       "atr": 6.0301,
       "entry": 311.242,
@@ -27,6 +37,26 @@
       "stop": 256.8034,
       "target": 263.8383
     },
+    "FTNT": {
+      "atr": 6.8253,
+      "entry": 164.54,
+      "entry_date": "2026-12-03",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 161.8099,
+      "target": 167.9526
+    },
+    "GEV": {
+      "atr": 49.1809,
+      "entry": 851.29,
+      "entry_date": "2026-12-03",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 831.6177,
+      "target": 875.8804
+    },
     "PWR": {
       "atr": 35.5932,
       "entry": 681.582,
@@ -35,7 +65,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 667.3447,
+      "stop": 681.582,
       "target": 699.3786
     },
     "WAT": {
@@ -50,7 +80,11 @@
       "target": 490.9724
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-03T15:20:02.496703+00:00",
+    "2026-12-03T15:20:02.496703+00:00",
+    "2026-12-03T15:20:02.496703+00:00"
+  ],
   "stopped_today": [
     "AAPL",
     "DXCM",
