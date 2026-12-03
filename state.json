@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-03",
-  "dt_new_today": 9,
+  "dt_new_today": 10,
   "last_entry_day": "2026-11-20",
   "positions": {
     "ANET": {
@@ -16,6 +16,16 @@
       "stop": 196.6393,
       "target": 207.8278
     },
+    "APD": {
+      "atr": 5.9167,
+      "entry": 324.27,
+      "entry_date": "2026-12-03",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 321.9033,
+      "target": 327.2284
+    },
     "BBY": {
       "atr": 3.4826,
       "entry": 104.348,
@@ -24,7 +34,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 102.955,
+      "stop": 104.348,
       "target": 106.0893
     },
     "COR": {
@@ -57,7 +67,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 168.0209,
+      "stop": 170.122,
       "target": 172.7484
     },
     "FERG": {
@@ -117,9 +127,7 @@
     }
   },
   "recent_entries": [
-    "2026-12-03T16:25:02.496721+00:00",
-    "2026-12-03T16:25:02.496721+00:00",
-    "2026-12-03T16:25:02.496721+00:00"
+    "2026-12-03T16:55:02.496755+00:00"
   ],
   "stopped_today": [
     "AAPL",
