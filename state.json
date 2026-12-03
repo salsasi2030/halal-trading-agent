@@ -7,13 +7,14 @@
   "positions": {
     "BBY": {
       "atr": 3.4826,
-      "entry": 104.305,
+      "entry": 104.348,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 102.912,
-      "target": 106.0463
+      "stop": 102.955,
+      "target": 106.0893
     },
     "CSCO": {
       "atr": 3.6125,
@@ -39,13 +40,14 @@
     },
     "EMR": {
       "atr": 5.2527,
-      "entry": 170.16,
+      "entry": 170.122,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 168.0589,
-      "target": 172.7863
+      "stop": 168.0209,
+      "target": 172.7484
     },
     "FERG": {
       "atr": 7.8166,
@@ -66,7 +68,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 165.8349,
+      "stop": 166.1899,
       "target": 168.0507
     },
     "GEV": {
@@ -77,29 +79,19 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 832.1056,
+      "stop": 851.778,
       "target": 876.3685
     },
-    "PWR": {
-      "atr": 35.5932,
-      "entry": 681.582,
-      "entry_date": "2026-12-02",
+    "WAB": {
+      "atr": 8.5787,
+      "entry": 303.024,
+      "entry_date": "2026-12-03",
       "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 687.0114,
-      "target": 699.3786
-    },
-    "WAB": {
-      "atr": 8.5787,
-      "entry": 302.68,
-      "entry_date": "2026-12-03",
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 299.2485,
-      "target": 306.9694
+      "stop": 299.5925,
+      "target": 307.3134
     },
     "WAT": {
       "atr": 13.9287,
