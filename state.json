@@ -16,17 +16,6 @@
       "stop": 102.955,
       "target": 106.0893
     },
-    "CSCO": {
-      "atr": 3.6125,
-      "entry": 108.198,
-      "entry_date": "2026-12-03",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 109.0575,
-      "target": 110.0042
-    },
     "ECL": {
       "atr": 6.0301,
       "entry": 311.242,
