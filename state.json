@@ -57,7 +57,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 308.83,
+      "stop": 311.242,
       "target": 314.257
     },
     "EMR": {
