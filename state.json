@@ -1,32 +1,10 @@
 {
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
-  "dt_day": "2026-12-02",
-  "dt_new_today": 11,
+  "dt_day": "2026-12-03",
+  "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "AAPL": {
-      "atr": 7.6177,
-      "entry": 351.396,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 348.3489,
-      "target": 355.2049
-    },
-    "DXCM": {
-      "atr": 2.8637,
-      "entry": 85.768,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 84.6225,
-      "target": 87.1998
-    },
     "ECL": {
       "atr": 6.0301,
       "entry": 311.242,
@@ -37,17 +15,6 @@
       "setup": "ارتداد VWAP",
       "stop": 308.83,
       "target": 314.257
-    },
-    "EW": {
-      "atr": 2.4342,
-      "entry": 105.376,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 104.4023,
-      "target": 106.5931
     },
     "FERG": {
       "atr": 7.8166,
@@ -60,28 +27,6 @@
       "stop": 256.8034,
       "target": 263.8383
     },
-    "GEV": {
-      "atr": 50.4079,
-      "entry": 806.848,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 806.848,
-      "target": 832.0519
-    },
-    "JCI": {
-      "atr": 5.2809,
-      "entry": 142.4,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 142.4,
-      "target": 145.0404
-    },
     "PWR": {
       "atr": 35.5932,
       "entry": 681.582,
@@ -92,28 +37,6 @@
       "setup": "ارتداد VWAP",
       "stop": 667.3447,
       "target": 699.3786
-    },
-    "RDDT": {
-      "atr": 6.4581,
-      "entry": 97.734,
-      "entry_date": "2026-12-01",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 95.1508,
-      "target": 100.963
-    },
-    "ROP": {
-      "atr": 10.8309,
-      "entry": 491.128,
-      "entry_date": "2026-12-02",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 486.7956,
-      "target": 496.5435
     },
     "WAT": {
       "atr": 13.9287,
@@ -129,8 +52,10 @@
   },
   "recent_entries": [],
   "stopped_today": [
-    "HAL",
-    "NSC",
-    "ITW"
+    "AAPL",
+    "DXCM",
+    "EW",
+    "RDDT",
+    "ROP"
   ]
 }
