@@ -106,13 +106,14 @@
     },
     "LIN": {
       "atr": 8.9264,
-      "entry": 527.86,
+      "entry": 527.938,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 524.2894,
-      "target": 532.3232
+      "stop": 524.3674,
+      "target": 532.4012
     },
     "WAB": {
       "atr": 8.5787,
