@@ -7,13 +7,14 @@
   "positions": {
     "CSCO": {
       "atr": 3.6125,
-      "entry": 108.125,
+      "entry": 108.198,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 106.68,
-      "target": 109.9313
+      "stop": 106.753,
+      "target": 110.0042
     },
     "ECL": {
       "atr": 6.0301,
@@ -39,23 +40,25 @@
     },
     "FTNT": {
       "atr": 6.8253,
-      "entry": 164.54,
+      "entry": 164.638,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 161.8099,
-      "target": 167.9526
+      "stop": 161.9079,
+      "target": 168.0507
     },
     "GEV": {
       "atr": 49.1809,
-      "entry": 851.29,
+      "entry": 851.778,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 831.6177,
-      "target": 875.8804
+      "stop": 832.1056,
+      "target": 876.3685
     },
     "PWR": {
       "atr": 35.5932,
