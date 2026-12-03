@@ -60,17 +60,6 @@
       "stop": 311.242,
       "target": 314.257
     },
-    "EMR": {
-      "atr": 5.2527,
-      "entry": 170.122,
-      "entry_date": "2026-12-03",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 171.162,
-      "target": 172.7484
-    },
     "FERG": {
       "atr": 7.8166,
       "entry": 259.93,
