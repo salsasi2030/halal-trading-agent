@@ -106,13 +106,14 @@
     },
     "URI": {
       "atr": 46.9922,
-      "entry": 1162.43,
+      "entry": 1162.458,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 1143.6331,
-      "target": 1185.9261
+      "stop": 1143.6611,
+      "target": 1185.9541
     },
     "WAB": {
       "atr": 8.5787,
