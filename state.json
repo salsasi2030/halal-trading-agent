@@ -68,7 +68,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 170.122,
+      "stop": 171.162,
       "target": 172.7484
     },
     "FERG": {
@@ -138,10 +138,7 @@
       "target": 490.9724
     }
   },
-  "recent_entries": [
-    "2026-12-03T16:55:02.496755+00:00",
-    "2026-12-03T17:05:02.496685+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "AAPL",
     "DXCM",
