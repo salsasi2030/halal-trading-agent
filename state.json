@@ -60,17 +60,6 @@
       "stop": 256.8034,
       "target": 263.8383
     },
-    "FTNT": {
-      "atr": 6.8253,
-      "entry": 164.638,
-      "entry_date": "2026-12-03",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 166.1899,
-      "target": 168.0507
-    },
     "GEV": {
       "atr": 49.1809,
       "entry": 851.778,
