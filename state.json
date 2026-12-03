@@ -71,17 +71,6 @@
       "stop": 256.8034,
       "target": 263.8383
     },
-    "GEV": {
-      "atr": 49.1809,
-      "entry": 851.778,
-      "entry_date": "2026-12-03",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 851.778,
-      "target": 876.3685
-    },
     "GRMN": {
       "atr": 8.4692,
       "entry": 289.9,
@@ -106,13 +95,14 @@
     },
     "PANW": {
       "atr": 21.9389,
-      "entry": 469.815,
+      "entry": 469.914,
       "entry_date": "2026-12-03",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 461.0394,
-      "target": 480.7845
+      "stop": 461.1384,
+      "target": 480.8834
     },
     "WAB": {
       "atr": 8.5787,
