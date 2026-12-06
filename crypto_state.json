@@ -5,14 +5,5 @@
     "ETHUSD": "2026-12-05T22:48:59+00:00"
   },
   "new_today": 3,
-  "positions": {
-    "BTCUSD": {
-      "entry": 43801.28,
-      "filled": true,
-      "opened": "2026-12-06T02:50:15+00:00",
-      "setup": "اختراق",
-      "stop": 43801.28,
-      "target": 44458.2992
-    }
-  }
+  "positions": {}
 }
