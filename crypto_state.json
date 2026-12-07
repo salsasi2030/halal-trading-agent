@@ -5,14 +5,5 @@
     "ETHUSD": "2026-12-06T17:51:56+00:00"
   },
   "new_today": 4,
-  "positions": {
-    "ETHUSD": {
-      "entry": 1482.5,
-      "filled": true,
-      "opened": "2026-12-07T05:55:24+00:00",
-      "setup": "ارتداد للمتوسط",
-      "stop": 1490.4503,
-      "target": 1504.7375
-    }
-  }
+  "positions": {}
 }
