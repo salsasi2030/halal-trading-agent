@@ -468,17 +468,29 @@ def main() -> None:
             time.sleep(config.DT_LOOP_SECONDS)
             continue
         if res["closed"]:
-            # قبل الافتتاح بأقل من 45 دقيقة: ننتظر بدل الخروج
+            # نهاية الجلسة: تقرير وبريد مرة واحدة
+            if t.session_ran:
+                try:
+                    t.write_report(now)
+                except Exception:  # noqa: BLE001
+                    pass
+                git_save(f"Session end {now:%Y-%m-%d}")
+                email_daily_report(now)
+                t.session_ran = False
+            # لا نخرج: ننتظر الافتتاح القادم، ونعيد تشغيل أنفسنا قبل حد الست ساعات.
+            # (جدول GitHub لا يُعتمد عليه لبدء الجلسة، فالحلقة تبقى حيّة دائماً كحلقة العملات.)
+            left = config.DT_LOOP_MAX_MINUTES * 60 - (time.monotonic() - started)
+            if left <= 60:
+                redispatch()
+                print("السوق مغلق — تشغيل جديد ينتظر الافتتاح القادم.", flush=True)
+                return
             nxt = b.clock().get("next_open", "")
             try:
                 wait = (dt.datetime.fromisoformat(nxt.replace("Z", "+00:00")) - now).total_seconds()
             except ValueError:
-                wait = 1e9
-            if 0 < wait < 45 * 60 and time.monotonic() - started < config.DT_LOOP_MAX_MINUTES * 60:
-                time.sleep(min(wait + 5, 300))
-                continue
-            print("السوق مغلق — نهاية التشغيل.", flush=True)
-            break
+                wait = 600
+            time.sleep(max(30, min(wait + 5, left - 30, 1800)))
+            continue
         if res["actions"] or time.monotonic() - last_save > 15 * 60:
             t.write_report(now)
             git_save(f"Trading {now:%Y-%m-%dT%H:%M}")
@@ -490,13 +502,6 @@ def main() -> None:
             print("انتهت مدة التشغيل — بدأ تشغيل جديد يكمل الجلسة.", flush=True)
             return
         time.sleep(max(5, config.DT_LOOP_SECONDS - (time.monotonic() - started) % config.DT_LOOP_SECONDS))
-    try:
-        t.write_report(dt.datetime.now(dt.timezone.utc))
-    except Exception:  # noqa: BLE001
-        pass
-    git_save(f"Session end {dt.datetime.now(dt.timezone.utc):%Y-%m-%d}")
-    if t.session_ran:   # تقرير نهاية الجلسة بالبريد
-        email_daily_report(dt.datetime.now(dt.timezone.utc))
 
 
 if __name__ == "__main__":
