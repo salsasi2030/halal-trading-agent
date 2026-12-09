@@ -1,8 +1,8 @@
 {
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
-  "dt_day": "2026-12-03",
-  "dt_new_today": 14,
+  "dt_day": "2026-12-09",
+  "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
     "ANET": {
@@ -139,11 +139,5 @@
     }
   },
   "recent_entries": [],
-  "stopped_today": [
-    "AAPL",
-    "DXCM",
-    "EW",
-    "RDDT",
-    "ROP"
-  ]
+  "stopped_today": []
 }
