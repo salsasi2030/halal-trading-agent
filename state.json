@@ -7,13 +7,14 @@
   "positions": {
     "COR": {
       "atr": 7.7331,
-      "entry": 360.89,
+      "entry": 360.954,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 357.7968,
-      "target": 364.7565
+      "stop": 357.8608,
+      "target": 364.8206
     },
     "CRWD": {
       "atr": 16.3035,
@@ -25,17 +26,6 @@
       "setup": "ارتداد VWAP",
       "stop": 229.0286,
       "target": 243.7018
-    },
-    "FTNT": {
-      "atr": 9.6768,
-      "entry": 175.932,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 178.0446,
-      "target": 180.7704
     },
     "IDXX": {
       "atr": 17.0971,
@@ -50,23 +40,25 @@
     },
     "LH": {
       "atr": 7.3609,
-      "entry": 380.145,
+      "entry": 380.214,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 377.2006,
-      "target": 383.8255
+      "stop": 377.2696,
+      "target": 383.8945
     },
     "PG": {
       "atr": 2.6218,
-      "entry": 174.98,
+      "entry": 174.984,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 173.9313,
-      "target": 176.2909
+      "stop": 173.9353,
+      "target": 176.2949
     }
   },
   "recent_entries": [
