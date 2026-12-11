@@ -93,17 +93,6 @@
       "stop": 395.9168,
       "target": 414.1715
     },
-    "IDXX": {
-      "atr": 17.0971,
-      "entry": 716.2,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 709.3612,
-      "target": 724.7486
-    },
     "LH": {
       "atr": 7.3609,
       "entry": 380.214,
@@ -119,6 +108,7 @@
   "recent_entries": [],
   "stopped_today": [
     "PG",
-    "PANW"
+    "PANW",
+    "IDXX"
   ]
 }
