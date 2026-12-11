@@ -5,17 +5,6 @@
   "dt_new_today": 7,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "COR": {
-      "atr": 7.7331,
-      "entry": 360.954,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 363.2234,
-      "target": 364.8206
-    },
     "CRWD": {
       "atr": 16.3035,
       "entry": 235.55,
