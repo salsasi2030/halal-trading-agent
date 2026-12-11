@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 362.4334,
+      "stop": 363.2234,
       "target": 364.8206
     },
     "CRWD": {
@@ -29,13 +29,14 @@
     },
     "CSGP": {
       "atr": 1.4986,
-      "entry": 32.815,
+      "entry": 32.756,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 32.2156,
-      "target": 33.5643
+      "stop": 32.1566,
+      "target": 33.5053
     },
     "IDXX": {
       "atr": 17.0971,
