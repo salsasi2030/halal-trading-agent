@@ -7,13 +7,14 @@
   "positions": {
     "ANET": {
       "atr": 11.5643,
-      "entry": 189.76,
+      "entry": 189.844,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 185.1343,
-      "target": 195.5421
+      "stop": 185.2183,
+      "target": 195.6261
     },
     "BKNG": {
       "atr": 5.1911,
@@ -113,17 +114,6 @@
       "setup": "ارتداد VWAP",
       "stop": 439.7456,
       "target": 461.9764
-    },
-    "PG": {
-      "atr": 2.6218,
-      "entry": 174.984,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 173.9353,
-      "target": 176.2949
     }
   },
   "recent_entries": [
@@ -131,5 +121,7 @@
     "2026-12-11T19:00:35.617535+00:00",
     "2026-12-11T19:15:35.617533+00:00"
   ],
-  "stopped_today": []
+  "stopped_today": [
+    "PG"
+  ]
 }

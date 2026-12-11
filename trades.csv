@@ -132,3 +132,4 @@ date_utc,symbol,side,notional_usd,qty,reason,order_id,status
 2026-12-11T19:00:35+00:00,BKNG,buy,40.0,,ارتداد VWAP: يوم صاعد (+4.4%)، لمس VWAP (157.17) وارتد بشمعة خضراء,e6eadfde-efe8-48ae-9d4b-ce74aad724f9,pending_new
 2026-12-11T19:00:35+00:00,COR,buy,40.0,,ارتداد VWAP: يوم صاعد (+1.2%)، لمس VWAP (362.12) وارتد بشمعة خضراء,10a47314-be6a-4638-bb8f-244055e558dd,pending_new
 2026-12-11T19:15:35+00:00,ANET,buy,40.0,,ارتداد VWAP: يوم صاعد (+0.9%)، لمس VWAP (189.28) وارتد بشمعة خضراء,a1d3e4b0-9604-4225-b69c-fa1bcd476f7e,pending_new
+2026-12-11T19:16:35+00:00,PG,sell,,0.22853518,وقف خسارة: 173.90 ≤ 173.94 (ربح/خسارة ≈ $-0.25),e5838193-ec4a-409c-a8ea-0ef2844306db,pending_new
