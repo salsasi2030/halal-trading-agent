@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-11",
-  "dt_new_today": 6,
+  "dt_new_today": 7,
   "last_entry_day": "2026-11-20",
   "positions": {
     "COR": {
@@ -26,6 +26,16 @@
       "setup": "ارتداد VWAP",
       "stop": 229.0286,
       "target": 243.7018
+    },
+    "CSGP": {
+      "atr": 1.4986,
+      "entry": 32.815,
+      "entry_date": "2026-12-11",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 32.2156,
+      "target": 33.5643
     },
     "IDXX": {
       "atr": 17.0971,
@@ -61,6 +71,8 @@
       "target": 176.2949
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-11T17:00:35.617503+00:00"
+  ],
   "stopped_today": []
 }
