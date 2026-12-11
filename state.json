@@ -16,17 +16,6 @@
       "stop": 185.2183,
       "target": 195.6261
     },
-    "BKNG": {
-      "atr": 5.1911,
-      "entry": 157.766,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 155.6896,
-      "target": 160.3615
-    },
     "COR": {
       "atr": 7.7331,
       "entry": 363.102,
@@ -109,6 +98,7 @@
   "stopped_today": [
     "PG",
     "PANW",
-    "IDXX"
+    "IDXX",
+    "BKNG"
   ]
 }
