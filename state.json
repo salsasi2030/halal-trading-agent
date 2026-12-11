@@ -2,33 +2,46 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-11",
-  "dt_new_today": 2,
+  "dt_new_today": 3,
   "last_entry_day": "2026-11-20",
   "positions": {
     "CRWD": {
       "atr": 16.3035,
-      "entry": 235.83,
+      "entry": 235.55,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 229.3086,
-      "target": 243.9817
+      "stop": 229.0286,
+      "target": 243.7018
     },
     "FTNT": {
       "atr": 9.6768,
-      "entry": 175.92,
+      "entry": 175.932,
+      "entry_date": "2026-12-11",
+      "filled": true,
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 172.0613,
+      "target": 180.7704
+    },
+    "IDXX": {
+      "atr": 17.0971,
+      "entry": 714.065,
       "entry_date": "2026-12-11",
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 172.0493,
-      "target": 180.7584
+      "stop": 707.2262,
+      "target": 722.6135
     }
   },
   "recent_entries": [
     "2026-12-11T15:15:35.617526+00:00",
-    "2026-12-11T15:15:35.617526+00:00"
+    "2026-12-11T15:15:35.617526+00:00",
+    "2026-12-11T15:30:35.617502+00:00"
   ],
   "stopped_today": []
 }
