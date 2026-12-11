@@ -29,13 +29,14 @@
     },
     "IDXX": {
       "atr": 17.0971,
-      "entry": 714.065,
+      "entry": 716.2,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 707.2262,
-      "target": 722.6135
+      "stop": 709.3612,
+      "target": 724.7486
     }
   },
   "recent_entries": [
