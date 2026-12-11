@@ -73,13 +73,14 @@
     },
     "PANW": {
       "atr": 24.7009,
-      "entry": 449.535,
+      "entry": 449.626,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 439.6546,
-      "target": 461.8855
+      "stop": 439.7456,
+      "target": 461.9764
     },
     "PG": {
       "atr": 2.6218,
