@@ -29,13 +29,14 @@
     },
     "EXPD": {
       "atr": 4.7139,
-      "entry": 202.29,
+      "entry": 202.316,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 200.4045,
-      "target": 204.6469
+      "stop": 200.4304,
+      "target": 204.673
     },
     "FFIV": {
       "atr": 20.283,
