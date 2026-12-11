@@ -2,28 +2,40 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-11",
-  "dt_new_today": 12,
+  "dt_new_today": 13,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "BKNG": {
-      "atr": 5.1911,
-      "entry": 157.81,
+    "ANET": {
+      "atr": 11.5643,
+      "entry": 189.76,
       "entry_date": "2026-12-11",
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 155.7335,
-      "target": 160.4056
+      "stop": 185.1343,
+      "target": 195.5421
+    },
+    "BKNG": {
+      "atr": 5.1911,
+      "entry": 157.766,
+      "entry_date": "2026-12-11",
+      "filled": true,
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 155.6896,
+      "target": 160.3615
     },
     "COR": {
       "atr": 7.7331,
-      "entry": 363.26,
+      "entry": 363.102,
       "entry_date": "2026-12-11",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 360.1668,
-      "target": 367.1265
+      "stop": 360.0088,
+      "target": 366.9685
     },
     "CRWD": {
       "atr": 16.3035,
@@ -116,7 +128,8 @@
   },
   "recent_entries": [
     "2026-12-11T19:00:35.617535+00:00",
-    "2026-12-11T19:00:35.617535+00:00"
+    "2026-12-11T19:00:35.617535+00:00",
+    "2026-12-11T19:15:35.617533+00:00"
   ],
   "stopped_today": []
 }
