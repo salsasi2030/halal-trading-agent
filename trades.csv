@@ -129,3 +129,5 @@ date_utc,symbol,side,notional_usd,qty,reason,order_id,status
 2026-12-11T17:50:35+00:00,FFIV,buy,40.0,,ارتداد VWAP: يوم صاعد (+4.2%)، لمس VWAP (402.89) وارتد بشمعة مطرقة,2cf8774c-283d-49b7-ac94-c0aed21a552f,pending_new
 2026-12-11T17:55:35+00:00,EXPD,buy,40.0,,ارتداد VWAP: يوم صاعد (+1.0%)، لمس VWAP (201.80) وارتد بشمعة خضراء,a35c048d-baad-4fe9-adfa-25771f09a666,pending_new
 2026-12-11T18:25:35+00:00,PANW,buy,40.0,,ارتداد VWAP: يوم صاعد (+2.4%)، لمس VWAP (448.28) وارتد بشمعة خضراء,b5820e65-41f8-4012-98e2-6b1c93c89582,pending_new
+2026-12-11T19:00:35+00:00,BKNG,buy,40.0,,ارتداد VWAP: يوم صاعد (+4.4%)، لمس VWAP (157.17) وارتد بشمعة خضراء,e6eadfde-efe8-48ae-9d4b-ce74aad724f9,pending_new
+2026-12-11T19:00:35+00:00,COR,buy,40.0,,ارتداد VWAP: يوم صاعد (+1.2%)، لمس VWAP (362.12) وارتد بشمعة خضراء,10a47314-be6a-4638-bb8f-244055e558dd,pending_new
