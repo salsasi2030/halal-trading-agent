@@ -16,17 +16,6 @@
       "stop": 185.2183,
       "target": 195.6261
     },
-    "CRWD": {
-      "atr": 16.3035,
-      "entry": 235.55,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 229.0286,
-      "target": 243.7018
-    },
     "CSCO": {
       "atr": 4.4353,
       "entry": 118.754,
@@ -37,17 +26,6 @@
       "setup": "ارتداد VWAP",
       "stop": 119.9279,
       "target": 120.9717
-    },
-    "FFIV": {
-      "atr": 20.283,
-      "entry": 404.03,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 395.9168,
-      "target": 414.1715
     }
   },
   "recent_entries": [],
@@ -55,6 +33,9 @@
     "COR",
     "CSGP",
     "EXPD",
-    "LH"
+    "LH",
+    "CRWD",
+    "CSGP",
+    "FFIV"
   ]
 }
