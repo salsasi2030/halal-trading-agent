@@ -15,17 +15,6 @@
       "setup": "ارتداد VWAP",
       "stop": 185.2183,
       "target": 195.6261
-    },
-    "CSCO": {
-      "atr": 4.4353,
-      "entry": 118.754,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 119.9279,
-      "target": 120.9717
     }
   },
   "recent_entries": [],
@@ -36,6 +25,7 @@
     "LH",
     "CRWD",
     "CSGP",
-    "FFIV"
+    "FFIV",
+    "CSGP"
   ]
 }
