@@ -4,19 +4,7 @@
   "dt_day": "2026-12-15",
   "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
-  "positions": {
-    "ANET": {
-      "atr": 11.5643,
-      "entry": 189.844,
-      "entry_date": "2026-12-11",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 189.844,
-      "target": 195.6261
-    }
-  },
+  "positions": {},
   "recent_entries": [],
   "stopped_today": [
     "COR",
