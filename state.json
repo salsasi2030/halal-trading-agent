@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 434.42,
+      "stop": 438.3021,
       "target": 444.9648
     },
     "IBM": {
