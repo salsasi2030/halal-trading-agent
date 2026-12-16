@@ -7,13 +7,14 @@
   "positions": {
     "CPRT": {
       "atr": 1.1,
-      "entry": 32.815,
+      "entry": 32.818,
       "entry_date": "2026-12-16",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 32.375,
-      "target": 33.365
+      "stop": 32.378,
+      "target": 33.368
     },
     "IBM": {
       "atr": 9.4882,
@@ -23,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 266.374,
+      "stop": 268.1124,
       "target": 271.1181
     },
     "MU": {
