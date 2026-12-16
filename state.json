@@ -2,9 +2,19 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-16",
-  "dt_new_today": 3,
+  "dt_new_today": 4,
   "last_entry_day": "2026-11-20",
   "positions": {
+    "CPRT": {
+      "atr": 1.1,
+      "entry": 32.815,
+      "entry_date": "2026-12-16",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 32.375,
+      "target": 33.365
+    },
     "IBM": {
       "atr": 9.4882,
       "entry": 266.374,
@@ -13,7 +23,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 262.5787,
+      "stop": 266.374,
       "target": 271.1181
     },
     "MU": {
@@ -28,7 +38,9 @@
       "target": 821.7933
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-16T16:45:26.801249+00:00"
+  ],
   "stopped_today": [
     "SNPS"
   ]
