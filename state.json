@@ -40,13 +40,14 @@
     },
     "REGN": {
       "atr": 25.3806,
-      "entry": 1026.92,
+      "entry": 1027.322,
       "entry_date": "2026-12-16",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 1016.7678,
-      "target": 1039.6103
+      "stop": 1017.1698,
+      "target": 1040.0123
     }
   },
   "recent_entries": [
