@@ -1,19 +1,10 @@
 {
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
-  "dt_day": "2026-12-15",
+  "dt_day": "2026-12-16",
   "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {},
   "recent_entries": [],
-  "stopped_today": [
-    "COR",
-    "CSGP",
-    "EXPD",
-    "LH",
-    "CRWD",
-    "CSGP",
-    "FFIV",
-    "CSGP"
-  ]
+  "stopped_today": []
 }
