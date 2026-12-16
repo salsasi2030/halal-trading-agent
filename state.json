@@ -16,17 +16,6 @@
       "stop": 32.378,
       "target": 33.368
     },
-    "IBM": {
-      "atr": 9.4882,
-      "entry": 267.618,
-      "entry_date": "2026-12-16",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 267.618,
-      "target": 272.3621
-    },
     "MU": {
       "atr": 60.8106,
       "entry": 791.388,
