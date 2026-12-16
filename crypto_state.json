@@ -7,11 +7,12 @@
   "new_today": 5,
   "positions": {
     "BTCUSD": {
-      "entry": 43764.645,
+      "entry": 43753.2,
+      "filled": true,
       "opened": "2026-12-16T21:00:25+00:00",
       "setup": "ارتداد للمتوسط",
-      "stop": 43326.99855,
-      "target": 44421.114675
+      "stop": 43753.2,
+      "target": 44409.498
     },
     "ETHUSD": {
       "entry": 1352.632824,
