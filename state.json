@@ -26,23 +26,13 @@
       "setup": "ارتداد VWAP",
       "stop": 767.0638,
       "target": 821.7933
-    },
-    "SNPS": {
-      "atr": 20.1238,
-      "entry": 459.056,
-      "entry_date": "2026-12-16",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 451.0065,
-      "target": 469.1179
     }
   },
   "recent_entries": [
-    "2026-12-16T15:10:01.440837+00:00",
     "2026-12-16T15:20:01.440821+00:00",
     "2026-12-16T15:25:01.440849+00:00"
   ],
-  "stopped_today": []
+  "stopped_today": [
+    "SNPS"
+  ]
 }
