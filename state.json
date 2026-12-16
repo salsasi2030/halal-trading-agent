@@ -18,24 +18,14 @@
     },
     "FFIV": {
       "atr": 21.0895,
-      "entry": 434.43,
-      "entry_date": "2026-12-16",
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 425.9942,
-      "target": 444.9747
-    },
-    "IBM": {
-      "atr": 9.4882,
-      "entry": 266.374,
+      "entry": 434.42,
       "entry_date": "2026-12-16",
       "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 268.1124,
-      "target": 271.1181
+      "stop": 425.9842,
+      "target": 444.9648
     },
     "MU": {
       "atr": 60.8106,
