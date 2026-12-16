@@ -2,9 +2,22 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-16",
-  "dt_new_today": 0,
+  "dt_new_today": 1,
   "last_entry_day": "2026-11-20",
-  "positions": {},
-  "recent_entries": [],
+  "positions": {
+    "SNPS": {
+      "atr": 20.1238,
+      "entry": 457.4,
+      "entry_date": "2026-12-16",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 449.3505,
+      "target": 467.4619
+    }
+  },
+  "recent_entries": [
+    "2026-12-16T15:10:01.440837+00:00"
+  ],
   "stopped_today": []
 }

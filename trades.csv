@@ -147,3 +147,4 @@ date_utc,symbol,side,notional_usd,qty,reason,order_id,status
 2026-12-15T14:32:07+00:00,CSCO,sell,,0.336746551,وقف متحرك (ربح محمي): 119.63 ≤ 119.93 (ربح/خسارة ≈ $+0.29),e425e5ef-185b-48a7-9121-94d9997cc46e,pending_new
 2026-12-15T14:32:07+00:00,CSGP,sell,,1.220845036,وقف خسارة: 30.78 ≤ 32.17 (ربح/خسارة ≈ $-2.41),,"rejected: 403 {""available"":""0"",""code"":40310000,""existing_qty"":""1.220845036"",""held_for_orders"":""1.220845036"",""message"":""insufficient qty available for order (requested: 1.220845036, available: 0)"",""symbol"":""CSGP""}"
 2026-12-15T14:50:07+00:00,ANET,sell,,0.210646636,وقف عند سعر الدخول: 188.57 ≤ 189.84 (ربح/خسارة ≈ $-0.27),e581c4a8-4d7d-428b-945a-9f7703973fbe,pending_new
+2026-12-16T15:10:01+00:00,SNPS,buy,40.0,,ارتداد VWAP: يوم صاعد (+2.3%)، لمس VWAP (455.13) وارتد بشمعة خضراء,40fbb567-1eb9-48c7-a8d1-d6e815e9d97b,pending_new
