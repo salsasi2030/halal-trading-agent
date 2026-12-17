@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-17",
-  "dt_new_today": 11,
+  "dt_new_today": 12,
   "last_entry_day": "2026-11-20",
   "positions": {
     "ANET": {
@@ -101,7 +101,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 654.3519,
+      "stop": 674.828,
       "target": 700.4231
     },
     "MPWR": {
@@ -125,11 +125,20 @@
       "setup": "اختراق الافتتاح",
       "stop": 186.2477,
       "target": 194.4924
+    },
+    "ORCL": {
+      "atr": 7.1777,
+      "entry": 118.9,
+      "entry_date": "2026-12-17",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 116.0289,
+      "target": 122.4888
     }
   },
   "recent_entries": [
-    "2026-12-17T16:35:27.772882+00:00",
-    "2026-12-17T16:45:27.772767+00:00"
+    "2026-12-17T17:15:27.772775+00:00"
   ],
   "stopped_today": [
     "CPRT",
