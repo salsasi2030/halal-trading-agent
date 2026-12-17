@@ -128,13 +128,14 @@
     },
     "ORCL": {
       "atr": 7.1777,
-      "entry": 118.9,
+      "entry": 118.866,
       "entry_date": "2026-12-17",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 116.0289,
-      "target": 122.4888
+      "stop": 115.9949,
+      "target": 122.4548
     }
   },
   "recent_entries": [
