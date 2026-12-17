@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 212.438,
+      "stop": 214.1794,
       "target": 218.2019
     },
     "AVGO": {
@@ -51,13 +51,14 @@
     },
     "EW": {
       "atr": 2.2885,
-      "entry": 106.75,
+      "entry": 106.72,
       "entry_date": "2026-12-17",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 105.8346,
-      "target": 107.8942
+      "stop": 105.8046,
+      "target": 107.8642
     },
     "FFIV": {
       "atr": 22.1845,
