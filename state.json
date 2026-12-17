@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-17",
-  "dt_new_today": 13,
+  "dt_new_today": 14,
   "last_entry_day": "2026-11-20",
   "positions": {
     "ANET": {
@@ -125,9 +125,21 @@
       "setup": "ارتداد VWAP",
       "stop": 118.866,
       "target": 122.4548
+    },
+    "SNPS": {
+      "atr": 19.74,
+      "entry": 472.14,
+      "entry_date": "2026-12-17",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 464.244,
+      "target": 482.01
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-17T19:20:27.772783+00:00"
+  ],
   "stopped_today": [
     "CPRT",
     "CPRT",
