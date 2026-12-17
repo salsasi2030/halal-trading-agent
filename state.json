@@ -2,9 +2,19 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-17",
-  "dt_new_today": 0,
+  "dt_new_today": 1,
   "last_entry_day": "2026-11-20",
   "positions": {
+    "CIEN": {
+      "atr": 22.495,
+      "entry": 296.08,
+      "entry_date": "2026-12-17",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 287.082,
+      "target": 307.3275
+    },
     "REGN": {
       "atr": 25.3806,
       "entry": 1027.322,
@@ -17,7 +27,9 @@
       "target": 1040.0123
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-17T14:55:27.772782+00:00"
+  ],
   "stopped_today": [
     "CPRT",
     "CPRT"
