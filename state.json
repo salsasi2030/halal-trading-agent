@@ -104,17 +104,6 @@
       "stop": 674.828,
       "target": 700.4231
     },
-    "MPWR": {
-      "atr": 89.4263,
-      "entry": 1476.614,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 1500.1047,
-      "target": 1521.3272
-    },
     "NTAP": {
       "atr": 9.1607,
       "entry": 189.912,
@@ -138,9 +127,7 @@
       "target": 122.4548
     }
   },
-  "recent_entries": [
-    "2026-12-17T17:15:27.772775+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "CPRT",
     "CPRT"
