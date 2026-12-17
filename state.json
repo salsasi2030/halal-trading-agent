@@ -18,13 +18,14 @@
     },
     "FIX": {
       "atr": 61.9677,
-      "entry": 1219.115,
+      "entry": 1219.822,
       "entry_date": "2026-12-17",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 1194.3279,
-      "target": 1250.0988
+      "stop": 1195.0349,
+      "target": 1250.8058
     },
     "MPWR": {
       "atr": 89.4263,
@@ -47,17 +48,6 @@
       "setup": "اختراق الافتتاح",
       "stop": 186.2477,
       "target": 194.4924
-    },
-    "REGN": {
-      "atr": 25.3806,
-      "entry": 1027.322,
-      "entry_date": "2026-12-16",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 1031.5339,
-      "target": 1040.0123
     }
   },
   "recent_entries": [
