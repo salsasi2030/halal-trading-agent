@@ -160,3 +160,4 @@ date_utc,symbol,side,notional_usd,qty,reason,order_id,status
 2026-12-16T20:31:26+00:00,IBM,sell,,0.14942941,وقف عند سعر الدخول: 267.01 ≤ 267.62 (ربح/خسارة ≈ $-0.09),3a52d9cd-0557-4bc1-9b66-2b0f896d4bf5,pending_new
 2026-12-17T14:31:27+00:00,CPRT,sell,,1.218538606,وقف خسارة: 32.30 ≤ 32.38 (ربح/خسارة ≈ $-0.63),c72a06d6-9997-4f5e-9792-7f479d412dba,pending_new
 2026-12-17T14:31:27+00:00,MU,sell,,0.050531471,الهدف تحقق: 826.53 ≥ 821.79 (ربح/خسارة ≈ $+1.78),4a9c6a57-f9e4-4988-93f6-fbe3ace519b4,pending_new
+2026-12-17T14:32:27+00:00,CPRT,sell,,1.218538606,وقف خسارة: 32.37 ≤ 32.39 (ربح/خسارة ≈ $-0.55),,"rejected: 403 {""available"":""0"",""code"":40310000,""existing_qty"":""1.218538606"",""held_for_orders"":""1.218538606"",""message"":""insufficient qty available for order (requested: 1.218538606, available: 0)"",""symbol"":""CPRT""}"
