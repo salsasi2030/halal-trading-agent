@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-17",
-  "dt_new_today": 14,
+  "dt_new_today": 15,
   "last_entry_day": "2026-11-20",
   "positions": {
     "AVGO": {
@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 382.1583,
+      "stop": 382.5933,
       "target": 388.0583
     },
     "CIEN": {
@@ -125,9 +125,21 @@
       "setup": "ارتداد VWAP",
       "stop": 464.36,
       "target": 482.126
+    },
+    "TER": {
+      "atr": 18.1347,
+      "entry": 253.82,
+      "entry_date": "2026-12-17",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 246.5661,
+      "target": 262.8874
     }
   },
-  "recent_entries": [],
+  "recent_entries": [
+    "2026-12-17T20:00:27.772829+00:00"
+  ],
   "stopped_today": [
     "CPRT",
     "CPRT",
