@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 215.4944,
+      "stop": 215.5444,
       "target": 218.2019
     },
     "AVGO": {
@@ -128,13 +128,14 @@
     },
     "SNPS": {
       "atr": 19.74,
-      "entry": 472.14,
+      "entry": 472.256,
       "entry_date": "2026-12-17",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 464.244,
-      "target": 482.01
+      "stop": 464.36,
+      "target": 482.126
     }
   },
   "recent_entries": [
