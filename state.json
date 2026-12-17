@@ -5,17 +5,6 @@
   "dt_new_today": 14,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "ANET": {
-      "atr": 11.5278,
-      "entry": 212.438,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 215.5544,
-      "target": 218.2019
-    },
     "AVGO": {
       "atr": 18.5086,
       "entry": 378.804,
@@ -24,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 381.9983,
+      "stop": 382.1583,
       "target": 388.0583
     },
     "CIEN": {
@@ -138,9 +127,7 @@
       "target": 482.126
     }
   },
-  "recent_entries": [
-    "2026-12-17T19:20:27.772783+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "CPRT",
     "CPRT",
