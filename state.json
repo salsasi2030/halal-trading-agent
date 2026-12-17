@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 214.1794,
+      "stop": 214.3544,
       "target": 218.2019
     },
     "AVGO": {
@@ -24,7 +24,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 378.804,
+      "stop": 381.9983,
       "target": 388.0583
     },
     "BIIB": {
@@ -138,9 +138,7 @@
       "target": 122.4548
     }
   },
-  "recent_entries": [
-    "2026-12-17T18:05:27.772769+00:00"
-  ],
+  "recent_entries": [],
   "stopped_today": [
     "CPRT",
     "CPRT"
