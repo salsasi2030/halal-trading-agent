@@ -27,17 +27,6 @@
       "stop": 381.9983,
       "target": 388.0583
     },
-    "BIIB": {
-      "atr": 9.8243,
-      "entry": 299.646,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 295.7163,
-      "target": 304.5582
-    },
     "CIEN": {
       "atr": 22.495,
       "entry": 296.152,
@@ -141,6 +130,7 @@
   "recent_entries": [],
   "stopped_today": [
     "CPRT",
-    "CPRT"
+    "CPRT",
+    "BIIB"
   ]
 }

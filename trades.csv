@@ -176,3 +176,4 @@ date_utc,symbol,side,notional_usd,qty,reason,order_id,status
 2026-12-17T17:15:27+00:00,ORCL,buy,40.0,,ارتداد VWAP: يوم صاعد (+5.8%)، لمس VWAP (118.58) وارتد بشمعة مطرقة,a0fac6ca-73cd-4f61-9d65-bc1b4fb5e7e2,pending_new
 2026-12-17T18:00:27+00:00,MPWR,sell,,0.02708223,الهدف تحقق: 1521.57 ≥ 1521.33 (ربح/خسارة ≈ $+1.22),8b87ee8c-b0e7-410d-b732-bbedaadbf3e0,pending_new
 2026-12-17T18:05:27+00:00,EW,buy,40.0,,ارتداد VWAP: يوم صاعد (+0.1%)، لمس VWAP (106.30) وارتد بشمعة خضراء,9f479268-9947-4acc-bbe4-1c80b40ff19e,pending_new
+2026-12-17T19:17:27+00:00,BIIB,sell,,0.133457479,وقف خسارة: 295.61 ≤ 295.72 (ربح/خسارة ≈ $-0.54),990bfd34-ed3b-4b0a-bb74-0a642363859f,pending_new
