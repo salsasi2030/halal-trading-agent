@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-17",
-  "dt_new_today": 10,
+  "dt_new_today": 11,
   "last_entry_day": "2026-11-20",
   "positions": {
     "ANET": {
@@ -26,6 +26,16 @@
       "setup": "ارتداد VWAP",
       "stop": 371.4006,
       "target": 388.0583
+    },
+    "BIIB": {
+      "atr": 9.8243,
+      "entry": 299.72,
+      "entry_date": "2026-12-17",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "ارتداد VWAP",
+      "stop": 295.7903,
+      "target": 304.6321
     },
     "CIEN": {
       "atr": 22.495,
@@ -73,13 +83,14 @@
     },
     "LH": {
       "atr": 6.9965,
-      "entry": 379.69,
+      "entry": 379.848,
       "entry_date": "2026-12-17",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 376.8914,
-      "target": 383.1883
+      "stop": 377.0494,
+      "target": 383.3462
     },
     "LITE": {
       "atr": 51.1902,
@@ -100,7 +111,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 1495.5997,
+      "stop": 1499.4247,
       "target": 1521.3272
     },
     "NTAP": {
@@ -117,7 +128,8 @@
   },
   "recent_entries": [
     "2026-12-17T16:25:27.772765+00:00",
-    "2026-12-17T16:35:27.772882+00:00"
+    "2026-12-17T16:35:27.772882+00:00",
+    "2026-12-17T16:45:27.772767+00:00"
   ],
   "stopped_today": [
     "CPRT",
