@@ -1,32 +1,10 @@
 {
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
-  "dt_day": "2026-12-16",
-  "dt_new_today": 7,
+  "dt_day": "2026-12-17",
+  "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "CPRT": {
-      "atr": 1.1,
-      "entry": 32.818,
-      "entry_date": "2026-12-16",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 32.378,
-      "target": 33.368
-    },
-    "MU": {
-      "atr": 60.8106,
-      "entry": 791.388,
-      "entry_date": "2026-12-16",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 791.388,
-      "target": 821.7933
-    },
     "REGN": {
       "atr": 25.3806,
       "entry": 1027.322,
@@ -41,6 +19,6 @@
   },
   "recent_entries": [],
   "stopped_today": [
-    "SNPS"
+    "CPRT"
   ]
 }
