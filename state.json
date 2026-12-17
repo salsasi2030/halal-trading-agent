@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 214.3544,
+      "stop": 214.4644,
       "target": 218.2019
     },
     "AVGO": {
@@ -90,7 +90,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 172.8386,
+      "stop": 176.702,
       "target": 181.5312
     },
     "LH": {
