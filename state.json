@@ -18,13 +18,14 @@
     },
     "CRL": {
       "atr": 13.6045,
-      "entry": 344.385,
+      "entry": 343.976,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 338.9432,
-      "target": 351.1872
+      "stop": 338.5342,
+      "target": 350.7783
     },
     "FIX": {
       "atr": 61.9677,
@@ -58,17 +59,6 @@
       "setup": "اختراق الافتتاح",
       "stop": 190.9986,
       "target": 199.6148
-    },
-    "ORCL": {
-      "atr": 7.1777,
-      "entry": 118.866,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 118.866,
-      "target": 122.4548
     }
   },
   "recent_entries": [
