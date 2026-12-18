@@ -2,7 +2,7 @@
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
   "dt_day": "2026-12-18",
-  "dt_new_today": 2,
+  "dt_new_today": 3,
   "last_entry_day": "2026-11-20",
   "positions": {
     "CIEN": {
@@ -15,6 +15,16 @@
       "setup": "اختراق الافتتاح",
       "stop": 287.154,
       "target": 307.3995
+    },
+    "CRL": {
+      "atr": 13.6045,
+      "entry": 344.385,
+      "entry_date": "2026-12-18",
+      "max_days": 5,
+      "mode": "dt",
+      "setup": "اختراق الافتتاح",
+      "stop": 338.9432,
+      "target": 351.1872
     },
     "FIX": {
       "atr": 61.9677,
@@ -29,23 +39,25 @@
     },
     "IBM": {
       "atr": 9.1877,
-      "entry": 276.79,
+      "entry": 276.896,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 273.1149,
-      "target": 281.3839
+      "stop": 273.2209,
+      "target": 281.4898
     },
     "NTAP": {
       "atr": 9.5735,
-      "entry": 195,
+      "entry": 194.828,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 191.1706,
-      "target": 199.7868
+      "stop": 190.9986,
+      "target": 199.6148
     },
     "ORCL": {
       "atr": 7.1777,
@@ -57,24 +69,15 @@
       "setup": "ارتداد VWAP",
       "stop": 118.866,
       "target": 122.4548
-    },
-    "TER": {
-      "atr": 18.1347,
-      "entry": 253.898,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 246.6441,
-      "target": 262.9654
     }
   },
   "recent_entries": [
     "2026-12-18T14:50:14.461508+00:00",
-    "2026-12-18T14:50:14.461508+00:00"
+    "2026-12-18T14:50:14.461508+00:00",
+    "2026-12-18T14:55:14.461525+00:00"
   ],
   "stopped_today": [
-    "EW"
+    "EW",
+    "TER"
   ]
 }
