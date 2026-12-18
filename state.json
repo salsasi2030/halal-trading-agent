@@ -38,17 +38,6 @@
       "stop": 287.154,
       "target": 307.3995
     },
-    "CTAS": {
-      "atr": 4.9171,
-      "entry": 227.64,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 227.64,
-      "target": 230.0985
-    },
     "DASH": {
       "atr": 7.224,
       "entry": 172.158,
