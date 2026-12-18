@@ -27,17 +27,6 @@
       "stop": 1195.0349,
       "target": 1250.8058
     },
-    "LITE": {
-      "atr": 51.1902,
-      "entry": 674.828,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 687.772,
-      "target": 700.4231
-    },
     "ORCL": {
       "atr": 7.1777,
       "entry": 118.866,
@@ -57,7 +46,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 464.36,
+      "stop": 476.482,
       "target": 482.126
     },
     "TER": {
