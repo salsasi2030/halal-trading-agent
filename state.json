@@ -46,19 +46,8 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 682.852,
+      "stop": 687.137,
       "target": 700.4231
-    },
-    "NTAP": {
-      "atr": 9.1607,
-      "entry": 189.912,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 189.912,
-      "target": 194.4924
     },
     "ORCL": {
       "atr": 7.1777,
