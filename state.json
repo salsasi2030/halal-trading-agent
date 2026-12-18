@@ -16,17 +16,6 @@
       "stop": 184.5033,
       "target": 188.6584
     },
-    "BSX": {
-      "atr": 1.503,
-      "entry": 45.978,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 45.3768,
-      "target": 46.7295
-    },
     "CIEN": {
       "atr": 22.495,
       "entry": 296.152,
@@ -108,6 +97,7 @@
   "recent_entries": [],
   "stopped_today": [
     "EW",
-    "TER"
+    "TER",
+    "BSX"
   ]
 }
