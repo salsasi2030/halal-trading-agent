@@ -27,17 +27,6 @@
       "stop": 105.8046,
       "target": 107.8642
     },
-    "FFIV": {
-      "atr": 22.1845,
-      "entry": 443.826,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 443.826,
-      "target": 454.9183
-    },
     "FIX": {
       "atr": 61.9677,
       "entry": 1219.822,
