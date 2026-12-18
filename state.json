@@ -16,17 +16,6 @@
       "stop": 184.5033,
       "target": 188.6584
     },
-    "ANET": {
-      "atr": 11.8373,
-      "entry": 225.694,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 225.694,
-      "target": 231.6127
-    },
     "BSX": {
       "atr": 1.503,
       "entry": 45.978,
