@@ -40,24 +40,14 @@
     },
     "GNRC": {
       "atr": 11.1624,
-      "entry": 233.15,
-      "entry_date": "2026-12-18",
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 228.685,
-      "target": 238.7312
-    },
-    "IBM": {
-      "atr": 9.1877,
-      "entry": 276.896,
+      "entry": 233.936,
       "entry_date": "2026-12-18",
       "filled": true,
       "max_days": 5,
       "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 278.8175,
-      "target": 281.4898
+      "setup": "ارتداد VWAP",
+      "stop": 229.471,
+      "target": 239.5172
     },
     "NTAP": {
       "atr": 9.5735,
@@ -72,13 +62,14 @@
     },
     "TMO": {
       "atr": 18.7346,
-      "entry": 713.71,
+      "entry": 713.766,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 706.2162,
-      "target": 723.0773
+      "stop": 706.2722,
+      "target": 723.1333
     }
   },
   "recent_entries": [
