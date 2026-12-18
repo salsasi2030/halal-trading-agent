@@ -38,17 +38,6 @@
       "stop": 118.866,
       "target": 122.4548
     },
-    "SNPS": {
-      "atr": 19.74,
-      "entry": 472.256,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 476.482,
-      "target": 482.126
-    },
     "TER": {
       "atr": 18.1347,
       "entry": 253.898,
