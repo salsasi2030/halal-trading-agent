@@ -13,7 +13,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 220.9591,
+      "stop": 225.694,
       "target": 231.6127
     },
     "BSX": {
@@ -128,13 +128,14 @@
     },
     "WELL": {
       "atr": 4.8568,
-      "entry": 256.74,
+      "entry": 256.828,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 254.7973,
-      "target": 259.1684
+      "stop": 254.8853,
+      "target": 259.2564
     }
   },
   "recent_entries": [
