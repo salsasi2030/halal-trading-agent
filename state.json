@@ -7,23 +7,25 @@
   "positions": {
     "ANET": {
       "atr": 11.8373,
-      "entry": 225.11,
+      "entry": 225.694,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 220.3751,
-      "target": 231.0286
+      "stop": 220.9591,
+      "target": 231.6127
     },
     "BSX": {
       "atr": 1.503,
-      "entry": 45.96,
+      "entry": 45.978,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 45.3588,
-      "target": 46.7115
+      "stop": 45.3768,
+      "target": 46.7295
     },
     "CIEN": {
       "atr": 22.495,
@@ -49,13 +51,14 @@
     },
     "DASH": {
       "atr": 7.224,
-      "entry": 172.25,
+      "entry": 172.158,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "ارتداد VWAP",
-      "stop": 169.3604,
-      "target": 175.862
+      "stop": 169.2684,
+      "target": 175.77
     },
     "FIX": {
       "atr": 61.9677,
@@ -120,7 +123,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 713.766,
+      "stop": 718.0931,
       "target": 723.1333
     },
     "VRSN": {
