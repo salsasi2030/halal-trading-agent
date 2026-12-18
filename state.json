@@ -60,17 +60,6 @@
       "stop": 1195.0349,
       "target": 1250.8058
     },
-    "GNRC": {
-      "atr": 11.1624,
-      "entry": 233.936,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 236.4275,
-      "target": 239.5172
-    },
     "LH": {
       "atr": 6.9082,
       "entry": 384.624,
@@ -103,17 +92,6 @@
       "setup": "ارتداد VWAP",
       "stop": 470.782,
       "target": 488.836
-    },
-    "TMO": {
-      "atr": 18.7346,
-      "entry": 713.766,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 718.0931,
-      "target": 723.1333
     },
     "VRSN": {
       "atr": 7.7742,
