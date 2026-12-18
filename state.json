@@ -18,13 +18,14 @@
     },
     "CTAS": {
       "atr": 4.9171,
-      "entry": 227.6,
+      "entry": 227.64,
       "entry_date": "2026-12-18",
+      "filled": true,
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 225.6332,
-      "target": 230.0585
+      "stop": 225.6732,
+      "target": 230.0985
     },
     "FIX": {
       "atr": 61.9677,
