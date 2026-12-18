@@ -5,17 +5,6 @@
   "dt_new_today": 15,
   "last_entry_day": "2026-11-20",
   "positions": {
-    "A": {
-      "atr": 4.6168,
-      "entry": 186.35,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 184.5033,
-      "target": 188.6584
-    },
     "CIEN": {
       "atr": 22.495,
       "entry": 296.152,
@@ -78,6 +67,7 @@
     "TER",
     "BSX",
     "IDXX",
-    "WELL"
+    "WELL",
+    "A"
   ]
 }
