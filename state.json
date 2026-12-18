@@ -35,7 +35,7 @@
       "max_days": 5,
       "mode": "dt",
       "setup": "اختراق الافتتاح",
-      "stop": 434.9522,
+      "stop": 443.826,
       "target": 454.9183
     },
     "FIX": {
@@ -48,17 +48,6 @@
       "setup": "ارتداد VWAP",
       "stop": 1195.0349,
       "target": 1250.8058
-    },
-    "LH": {
-      "atr": 6.9965,
-      "entry": 379.848,
-      "entry_date": "2026-12-17",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 379.848,
-      "target": 383.3462
     },
     "LITE": {
       "atr": 51.1902,
