@@ -49,17 +49,6 @@
       "stop": 1195.0349,
       "target": 1250.8058
     },
-    "IDXX": {
-      "atr": 17.0867,
-      "entry": 719.402,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 712.5673,
-      "target": 727.9454
-    },
     "NTAP": {
       "atr": 9.5735,
       "entry": 194.828,
@@ -98,6 +87,7 @@
   "stopped_today": [
     "EW",
     "TER",
-    "BSX"
+    "BSX",
+    "IDXX"
   ]
 }
