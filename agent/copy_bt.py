@@ -495,7 +495,7 @@ def table(rows: list[dict], budget: float, judge: bool = True) -> list[str]:
         out.append(
             f"| {r['name']} | {r['cagr']:+.1%} | ${r['final'] * scale:,.0f} | {r['dd']:.1%} | {r['n']} | "
             f"{r['per_week']:.1f} | ${r['avg_size'] * scale:,.0f} | {r['win']:.0%} | {_pf(r['pf'])} | "
-            f"{_pf(r['pf1'])} / {_pf(r['pf2'])} | {verdict} |")
+            f"{'—' if verdict == 'مرجع' else _pf(r['pf1']) + ' / ' + _pf(r['pf2'])} | {verdict} |")
     return out
 
 
@@ -518,6 +518,18 @@ def yearly(books: list[Book]) -> list[str]:
             cells.append(f"{ends[y] / prev - 1:+.0%}")
             prev = ends[y]
         out.append(f"| {b.name} | " + " | ".join(cells) + " |")
+    return out
+
+
+def top_trades(books: list[Book], k: int = 5) -> list[str]:
+    """أكبر الصفقات ربحاً لكل طريقة — للتأكد أن الأرقام حقيقية وليست خطأ بيانات."""
+    out = []
+    for b in books:
+        best = sorted(b.trades, key=lambda t: t.pnl, reverse=True)[:k]
+        total = sum(t.pnl for t in b.trades) or 1.0
+        share = sum(t.pnl for t in best) / total
+        cells = ", ".join(f"{t.symbol} {t.entry_date}→{t.exit_date} {t.exit / t.entry - 1:+.0%}" for t in best)
+        out.append(f"- **{b.name}** (أكبر {k} صفقات = {share:.0%} من صافي الربح): {cells}")
     return out
 
 
@@ -553,6 +565,10 @@ def build_report(stock_rows, stock_books, bench_rows, crypto_rows, etf_rows, met
         "## كل سنة لحالها",
         "",
     ] + yearly(stock_books) + [
+        "",
+        "## من وين جا الربح (أكبر الصفقات)",
+        "",
+    ] + top_trades(stock_books[:-len(bench_rows)] if bench_rows else stock_books) + [
         "",
         f"## العملات الرقمية (BTC وETH، $100 لكل عملة، {meta['crypto_period']})",
         "",
@@ -594,7 +610,7 @@ def main() -> None:
     end = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime("%Y-%m-%d")
     feed = "sip" if b.sip_history_ok() else "iex"
     print(f"data feed: {feed} · {len(stocks)} stocks ({src})", flush=True)
-    raw = b.daily_bars(stocks + [config.MARKET_INDEX, "SPUS", "GLD", "SPSK"], days=days,
+    raw = b.daily_bars(stocks + [config.MARKET_INDEX, "SPUS", "GLD", "SPSK", "RSP"], days=days,
                        feed=feed, end=end)
     raw_c = b.daily_bars(config.CRYPTO, days=days, end=end)
     print(f"fetched in {time.time() - t0:.0f}s", flush=True)
@@ -622,6 +638,8 @@ def main() -> None:
     bench_books = [
         run_hold(data, m.stocks, cal, start, budget, STOCK_COST, "الاحتفاظ بنفس القائمة (أوزان متساوية)"),
         run_hold(data, [config.MARKET_INDEX], cal, start, budget, STOCK_COST, "الاحتفاظ بـ SPY"),
+        run_hold(data, ["RSP"], cal, start, budget, STOCK_COST,
+                 "صندوق الأوزان المتساوية الحقيقي RSP (بلا انحياز بقاء)"),
     ]
 
     crypto_rows = []
