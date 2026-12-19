@@ -130,6 +130,7 @@ def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(dtm, "REPORT_MD", tmp_path / "r.md")
     monkeypatch.setattr(dtm, "REVIEW_JSON", tmp_path / "rev.json")
     monkeypatch.setattr(dtm, "load_stocks", lambda: (["AAA", "BBB"], "test"))
+    monkeypatch.setattr(dtm.earn, "upcoming", lambda d: ({}, "تقويم الأرباح: اختبار."))
     return tmp_path
 
 
@@ -238,3 +239,34 @@ def test_stock_loop_ignores_crypto_positions(sandbox):
                          "avg_entry_price": "90000", "unrealized_plpc": "-0.9", "asset_class": "crypto"}}
     dtm.Trader(fb).run_once(NOW)
     assert not any(o[0] == "sell" for o in fb.orders)
+
+
+
+def test_earnings_block_entry_and_force_exit(sandbox, monkeypatch):
+    # AAA تعلن بعد إغلاق اليوم: لا دخول، والمركز المفتوح يُغلق بعد 15:45
+    monkeypatch.setattr(dtm.earn, "upcoming",
+                        lambda d: ({"AAA": ("2026-11-23", "time-after-hours")}, "تقويم الأرباح: 1"))
+    fb = FakeBroker()
+    t = dtm.Trader(fb)
+    t.run_once(NOW)
+    assert not any(o[0] == "buy" for o in fb.orders)
+    st.save({"anchor_equity": 100000, "positions": {"AAA": {**dt_meta(100, 2, "ارتداد VWAP", "2026-11-23"),
+                                                             "filled": True}}})
+    fb.pos = {"AAA": {"symbol": "AAA", "qty": "0.4", "market_value": "40", "current_price": "100.2",
+                      "avg_entry_price": "100", "unrealized_plpc": "0.002"}}
+    t.run_once(NOW)                                              # 10:01 → لا خروج بعد
+    assert not any(o[0] == "sell" for o in fb.orders)
+    late = dt.datetime(2026, 11, 23, 20, 46, tzinfo=dt.timezone.utc)   # 15:46 نيويورك
+    t.run_once(late)
+    assert ("sell", "AAA") in fb.orders
+
+
+def test_must_exit_before_rules():
+    from agent import earnings as e
+    mon = dt.date(2026, 12, 21)
+    assert e.must_exit_before("2026-12-21", "time-after-hours", mon)
+    assert not e.must_exit_before("2026-12-21", "time-pre-market", mon)   # الإعلان مضى صباح اليوم
+    assert e.must_exit_before("2026-12-22", "time-pre-market", mon)
+    assert not e.must_exit_before("2026-12-22", "time-after-hours", mon)  # غداً بعد الإغلاق → نخرج غداً
+    fri = dt.date(2026, 12, 18)
+    assert e.must_exit_before("2026-12-21", "time-pre-market", fri)       # الإثنين قبل الافتتاح → نخرج الجمعة

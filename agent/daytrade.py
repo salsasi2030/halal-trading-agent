@@ -26,6 +26,7 @@ import requests
 from . import config, notify, state as st
 from .broker import Broker
 from .daystrategy import daily_context, dt_check_exit, dt_meta, evaluate_intraday, market_ok
+from . import earnings as earn
 from .news import red_flags
 from .strategy import check_exit as swing_check_exit
 from .universe import is_crypto, key, load_stocks
@@ -89,6 +90,8 @@ class Trader:
         self.notes: list[str] = []
         self.considered: list[str] = []
         self.last_scan = ""
+        self.earnings_source = earn.upcoming
+        self.earnings: dict[str, tuple[str, str]] = {}
         self.alerted: set[str] = set()
         self.session_ran = False
         self.regime = ""
@@ -123,6 +126,13 @@ class Trader:
                 self.daily[s] = ctx
         self.review = load_review(today)
         self.blocked = dict(self.review.get("blocked", {}))
+        self.earnings = {}
+        if config.EARNINGS_FILTER:
+            found, note = self.earnings_source(dt.date.fromisoformat(today))
+            self.earnings = {s: v for s, v in found.items() if s in self.stocks}
+            for s, (d, w) in self.earnings.items():
+                self.blocked.setdefault(s, earn.label(d, w))
+            self.notes.append(note)
         self.notes.append(f"القائمة: {len(stocks)} سهماً متوافقاً من {source} + الذهب والفضة.")
         if self.review.get("view"):
             self.notes.append(f"تحليل الأخبار قبل الافتتاح: {self.review['view']}")
@@ -183,6 +193,8 @@ class Trader:
             actions.append(f"- {'🟢 شراء' if side == 'buy' else '🔴 بيع'} **{symbol}** {amount} — {reason} → `{status}`")
 
         # 1) الخروج — كل دقيقة
+        if can_trade:
+            self.prepare_day(today)
         freed = 0.0
         for k_, p in list(positions.items()):
             sym = next((c for c in config.CRYPTO if key(c) == k_), p["symbol"])
@@ -204,6 +216,10 @@ class Trader:
                 reason = "إغلاق صفقة من الطريقة القديمة لتحرير المبلغ للتداول السريع (قرار أبو خالد)"
             else:   # صفقات المضاربة السابقة تُدار بقواعدها حتى تُغلق
                 reason, meta = swing_check_exit(meta, price, days)
+            ev = self.earnings.get(sym)
+            if (not reason and ev and hhmm >= config.EARNINGS_EXIT_TIME
+                    and earn.must_exit_before(ev[0], ev[1], dt.date.fromisoformat(today))):
+                reason = f"إغلاق قبل إعلان الأرباح ({earn.label(*ev)}) لتجنّب الفجوة"
             if reason and can_trade:
                 pnl = (price - meta["entry"]) * float(p["qty"])
                 res = {} if self.dry else self.b.close(sym)

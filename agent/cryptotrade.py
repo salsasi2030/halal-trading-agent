@@ -192,7 +192,7 @@ class CryptoTrader:
 
         # 2) الدخول — مع كل شمعة 5 دقائق جديدة
         slot = now.strftime("%H:") + f"{now.minute // 5 * 5:02d}"
-        if self.dry or slot != self.last_scan:
+        if config.CR_NEW_ENTRIES and (self.dry or slot != self.last_scan):
             self.last_scan = slot
             invested = sum(float(p["market_value"]) for p in positions.values())
             room = min(config.CRYPTO_BUDGET_USD - invested, float(acct.get("non_marginable_buying_power")

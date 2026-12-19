@@ -78,6 +78,11 @@ class FakeBroker:
         return {"id": "c", "status": "accepted"}
 
 
+@pytest.fixture(autouse=True)
+def entries_on(monkeypatch):
+    monkeypatch.setattr(config, "CR_NEW_ENTRIES", True)   # منطق الدخول يُختبر حتى لو كان موقوفاً في الإعدادات
+
+
 @pytest.fixture
 def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(ct, "STATE_FILE", tmp_path / "s.json")
@@ -111,3 +116,10 @@ def test_target_exit_and_cooldown_after_stop(sandbox):
     fb.orders.clear()
     t.run_once(NOW + dt.timedelta(minutes=6))                  # خلال ساعة التبريد
     assert ("buy", "BTC/USD") not in [o[:2] for o in fb.orders]
+
+
+def test_no_new_entries_when_paused(sandbox, monkeypatch):
+    monkeypatch.setattr(config, "CR_NEW_ENTRIES", False)
+    fb = FakeBroker()
+    ct.CryptoTrader(fb).run_once(NOW)
+    assert not any(o[0] == "buy" for o in fb.orders)
