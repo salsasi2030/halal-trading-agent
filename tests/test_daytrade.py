@@ -123,6 +123,11 @@ class FakeBroker:
         return {"id": "c", "status": "accepted"}
 
 
+@pytest.fixture(autouse=True)
+def dt_entries_on(monkeypatch):
+    monkeypatch.setattr(config, "DT_NEW_ENTRIES", True)   # منطق الدخول يُختبر حتى لو كان موقوفاً في الإعدادات
+
+
 @pytest.fixture
 def sandbox(tmp_path, monkeypatch):
     monkeypatch.setattr(st, "STATE_FILE", tmp_path / "state.json")
@@ -270,3 +275,11 @@ def test_must_exit_before_rules():
     assert not e.must_exit_before("2026-12-22", "time-after-hours", mon)  # غداً بعد الإغلاق → نخرج غداً
     fri = dt.date(2026, 12, 18)
     assert e.must_exit_before("2026-12-21", "time-pre-market", fri)       # الإثنين قبل الافتتاح → نخرج الجمعة
+
+
+
+def test_no_new_stock_entries_when_paused(sandbox, monkeypatch):
+    monkeypatch.setattr(config, "DT_NEW_ENTRIES", False)
+    fb = FakeBroker()
+    dtm.Trader(fb).run_once(NOW)
+    assert not any(o[0] == "buy" for o in fb.orders)

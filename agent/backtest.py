@@ -157,6 +157,27 @@ def stats(trades: list[Trade]) -> dict:
     }
 
 
+def halves(trades: list[Trade]) -> list[str]:
+    """معامل الربح في النصف الأول والثاني من الفترة. المعيار: > 1.1 في النصفين و200 صفقة على الأقل."""
+    closed = sorted(trades, key=lambda t: t.entry_date)
+    if not closed:
+        return ["- لا صفقات."]
+    mid = closed[len(closed) // 2].entry_date
+    h1 = stats([t for t in closed if t.entry_date < mid])
+    h2 = stats([t for t in closed if t.entry_date >= mid])
+
+    def pf(x):
+        return "∞" if x == float("inf") else f"{x:.2f}"
+    ok = len(closed) >= 200 and h1.get("profit_factor", 0) > 1.1 and h2.get("profit_factor", 0) > 1.1
+    return [
+        f"- النصف الأول (قبل {mid}): {h1.get('n', 0)} صفقة، معامل الربح {pf(h1.get('profit_factor', 0))}، "
+        f"الصافي ${h1.get('pnl', 0):+,.2f}",
+        f"- النصف الثاني: {h2.get('n', 0)} صفقة، معامل الربح {pf(h2.get('profit_factor', 0))}، "
+        f"الصافي ${h2.get('pnl', 0):+,.2f}",
+        f"- **{'تنجح ✅' if ok else 'لا تنجح ❌'}** بالمعيار (معامل ربح > 1.1 في النصفين، و200 صفقة على الأقل).",
+    ]
+
+
 def report(res: Result, bench: list[tuple[str, float]], budget: float, years: float,
            stocks: set[str]) -> list[str]:
     vals = [v for _, v in res.curve]
@@ -196,6 +217,10 @@ def report(res: Result, bench: list[tuple[str, float]], budget: float, years: fl
         f"| العائد السنوي | {cagr:+.1%} | {b_cagr:+.1%} |",
         f"| أسوأ هبوط من القمة | {max_drawdown(vals):.1%} | {b_dd:.1%} |",
         f"| القيمة النهائية | ${final:,.2f} | ${budget * (1 + b_total):,.2f} |",
+        "",
+        "## الثبات عبر الزمن (نفس معيار اختبار التداول السريع)",
+        "",
+    ] + halves(res.trades) + [
         "",
         "## الصفقات",
         "",

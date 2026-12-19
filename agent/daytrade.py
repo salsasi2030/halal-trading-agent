@@ -244,7 +244,7 @@ class Trader:
 
         # 2) الدخول — مع كل شمعة 5 دقائق جديدة
         scan_slot = ny_now(now).strftime("%H:") + f"{ny_now(now).minute // 5 * 5:02d}"
-        want_scan = (self.dry or (can_trade and scan_slot != self.last_scan))
+        want_scan = config.DT_NEW_ENTRIES and (self.dry or (can_trade and scan_slot != self.last_scan))
         if want_scan:
             self.last_scan = scan_slot
             self.prepare_day(today)
