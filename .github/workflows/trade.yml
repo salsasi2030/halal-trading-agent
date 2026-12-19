@@ -62,6 +62,7 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          FINNHUB_API_KEY: ${{ secrets.FINNHUB_API_KEY }}   # اختياري: مصدر بديل لتقويم الأرباح
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           REPO_PRIVATE: ${{ github.event.repository.private }}
         run: |

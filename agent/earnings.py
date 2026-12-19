@@ -17,7 +17,11 @@ HEADERS = {
     "Accept": "application/json, text/plain, */*",
     "Origin": "https://www.nasdaq.com",
     "Referer": "https://www.nasdaq.com/",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Accept-Encoding": "gzip, deflate",
+    "Connection": "keep-alive",
 }
+FINNHUB_URL = "https://finnhub.io/api/v1/calendar/earnings"
 
 
 def next_business_days(start: dt.date, n: int) -> list[dt.date]:
@@ -39,18 +43,43 @@ def fetch_day(day: dt.date, session: requests.Session | None = None) -> dict[str
     return {(row.get("symbol") or "").strip().upper(): row.get("time") or "" for row in rows if row.get("symbol")}
 
 
+def fetch_finnhub(start: dt.date, end: dt.date, token: str) -> dict[str, tuple[str, str]]:
+    """بديل: Finnhub (مفتاح مجاني من finnhub.io). hour: bmo قبل الافتتاح، amc بعد الإغلاق."""
+    r = requests.get(FINNHUB_URL, params={"from": start.isoformat(), "to": end.isoformat(), "token": token},
+                     timeout=20)
+    r.raise_for_status()
+    when = {"bmo": "time-pre-market", "amc": "time-after-hours"}
+    out: dict[str, tuple[str, str]] = {}
+    for e in sorted(r.json().get("earningsCalendar") or [], key=lambda e: e.get("date", "")):
+        sym = (e.get("symbol") or "").upper()
+        if sym and e.get("date"):
+            out.setdefault(sym, (e["date"], when.get(e.get("hour") or "", "time-not-supplied")))
+    return out
+
+
 def upcoming(today: dt.date, days: int = 6) -> tuple[dict[str, tuple[str, str]], str]:
     """يرجع ({الرمز: (التاريخ، التوقيت)}، ملاحظة). أي فشل لا يوقف المتداول."""
+    import os
+    span = next_business_days(today, days)
+    key = os.environ.get("FINNHUB_API_KEY", "").strip()
+    if key:
+        try:
+            out = fetch_finnhub(span[0], span[-1], key)
+            return out, f"تقويم الأرباح (Finnhub): {len(out)} شركة تعلن خلال {days} أيام تداول."
+        except Exception as e:  # noqa: BLE001
+            print(f"Finnhub: {type(e).__name__}: {e}", flush=True)
     out: dict[str, tuple[str, str]] = {}
-    failed = 0
+    failed, last_err = 0, ""
     with requests.Session() as s:
-        for d in next_business_days(today, days):
+        for d in span:
             try:
                 for sym, when in fetch_day(d, s).items():
                     out.setdefault(sym, (d.isoformat(), when))
-            except Exception:  # noqa: BLE001
+            except Exception as e:  # noqa: BLE001
                 failed += 1
+                last_err = f"{type(e).__name__}: {str(e)[:120]}"
     if failed == days:
+        print(f"Nasdaq earnings calendar failed: {last_err}", flush=True)
         return {}, "تعذّر جلب تقويم الأرباح اليوم — يعمل المتداول بلا فلتر الأرباح."
     note = f"تقويم الأرباح: {len(out)} شركة تعلن خلال {days} أيام تداول"
     if failed:
