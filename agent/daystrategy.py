@@ -54,6 +54,8 @@ def evaluate_intraday(symbol: str, bars: list[Bar], ctx: dict, hhmm: str,
         return None
     if not (config.DT_ENTRY_START <= hhmm <= config.DT_ENTRY_END):
         return None
+    if config.DT_REQUIRE_SPY_UP and spy_change <= 0:
+        return None
     last, prev = bars[-1], bars[-2]
     price = last.c
     a = ctx["atr"]
@@ -75,7 +77,7 @@ def evaluate_intraday(symbol: str, bars: list[Bar], ctx: dict, hhmm: str,
     # 1) اختراق نطاق الافتتاح (أول 15 دقيقة)
     n = config.DT_ORB_BARS
     or_high = max(b.h for b in bars[:n])
-    if (hhmm <= config.DT_ORB_END and len(bars) > n and day_change > 0 and price > or_high and prev.c <= or_high
+    if (config.DT_ENABLE_ORB and hhmm <= config.DT_ORB_END and len(bars) > n and day_change > 0 and price > or_high and prev.c <= or_high
             and closes_strong(last, 0.7) and vol_ratio >= config.DT_VOLUME_RATIO):
         return DaySignal(symbol, "اختراق الافتتاح", 10 + rs + vol_ratio, price, a,
                          f"اخترق قمة أول 15 دقيقة ({or_high:.2f}) بحجم {vol_ratio:.1f}× وإغلاق قوي، "
@@ -85,7 +87,8 @@ def evaluate_intraday(symbol: str, bars: list[Bar], ctx: dict, hhmm: str,
     above_share = sum(1 for b in bars if b.c > vw) / len(bars)
     touched = last.l <= vw * 1.003
     reversal = is_hammer(last) or is_bullish_engulfing(prev, last) or is_bullish(last)
-    if hhmm >= "10:00" and day_change > 0 and above_share >= 0.6 and touched and reversal:
+    if (config.DT_ENABLE_VWAP and hhmm >= "10:00" and day_change > 0 and above_share >= 0.6
+            and touched and reversal):
         return DaySignal(symbol, "ارتداد VWAP", 5 + rs + vol_ratio, price, a,
                          f"يوم صاعد ({day_change:+.1%})، لمس VWAP ({vw:.2f}) وارتد بشمعة "
                          f"{'مطرقة' if is_hammer(last) else 'خضراء'}")

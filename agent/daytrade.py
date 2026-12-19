@@ -216,6 +216,9 @@ class Trader:
                 reason = "إغلاق صفقة من الطريقة القديمة لتحرير المبلغ للتداول السريع (قرار أبو خالد)"
             else:   # صفقات المضاربة السابقة تُدار بقواعدها حتى تُغلق
                 reason, meta = swing_check_exit(meta, price, days)
+            if (not reason and config.DT_EOD_EXIT and meta.get("mode") == "dt"
+                    and hhmm >= config.DT_EOD_EXIT_TIME):
+                reason = "إغلاق آخر الجلسة (بلا مبيت)"
             ev = self.earnings.get(sym)
             if (not reason and ev and hhmm >= config.EARNINGS_EXIT_TIME
                     and earn.must_exit_before(ev[0], ev[1], dt.date.fromisoformat(today))):
