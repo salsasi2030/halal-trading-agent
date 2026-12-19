@@ -543,7 +543,11 @@ SOURCES = [
 ]
 
 
-def build_report(stock_rows, stock_books, bench_rows, crypto_rows, etf_rows, meta) -> list[str]:
+SECTORS = ["XLK", "XLV", "XLE", "XLI", "XLB", "XLY", "XLP", "XLU", "XLC", "XLRE"]   # بدون XLF (البنوك)
+
+
+def build_report(stock_rows, stock_books, bench_rows, crypto_rows, etf_rows, meta,
+                 sector_rows=None, sector_books=None) -> list[str]:
     lines = [
         "# اختبار الطرق المنسوخة من الناس",
         "",
@@ -569,6 +573,15 @@ def build_report(stock_rows, stock_books, bench_rows, crypto_rows, etf_rows, met
         "## من وين جا الربح (أكبر الصفقات)",
         "",
     ] + top_trades(stock_books[:-len(bench_rows)] if bench_rows else stock_books) + [
+        "",
+        "## اختبار بلا انحياز: نفس قواعد Clenow على صناديق القطاعات",
+        "",
+        "صناديق القطاعات موجودة طول الفترة، فما فيها انحياز «أسهم اليوم الناجحة». "
+        "ليست مفلترة شرعياً (استبعدنا البنوك XLF)، واستخدمناها للحكم على القاعدة فقط، لا للتداول.",
+        "",
+    ] + (table(sector_rows, 1000) if sector_rows else ["- لا بيانات."]) + [
+        "",
+    ] + (yearly(sector_books) if sector_books else []) + [
         "",
         f"## العملات الرقمية (BTC وETH، $100 لكل عملة، {meta['crypto_period']})",
         "",
@@ -610,7 +623,7 @@ def main() -> None:
     end = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=1)).strftime("%Y-%m-%d")
     feed = "sip" if b.sip_history_ok() else "iex"
     print(f"data feed: {feed} · {len(stocks)} stocks ({src})", flush=True)
-    raw = b.daily_bars(stocks + [config.MARKET_INDEX, "SPUS", "GLD", "SPSK", "RSP"], days=days,
+    raw = b.daily_bars(stocks + [config.MARKET_INDEX, "SPUS", "GLD", "SPSK", "RSP"] + SECTORS, days=days,
                        feed=feed, end=end)
     raw_c = b.daily_bars(config.CRYPTO, days=days, end=end)
     print(f"fetched in {time.time() - t0:.0f}s", flush=True)
@@ -666,6 +679,16 @@ def main() -> None:
         etf_rows.append(summary(hold, budget) | {"ref": True})
         etf_period = f"{dm.curve[0][0]} → {dm.curve[-1][0]}"
 
+    ms = Market(data, config.MARKET_INDEX, [x for x in SECTORS if x in data])
+    sector_books = [
+        run_clenow(ms, start, budget, name="Clenow على القطاعات (أعلى 3 + خروج وقت الهبوط)",
+                   equal_top=3, bear_exit=True),
+        run_clenow(ms, start, budget, name="Clenow على القطاعات (أعلى 3)", equal_top=3),
+        run_hold(data, ms.stocks, cal, start, budget, STOCK_COST, "الاحتفاظ بنفس الصناديق"),
+    ]
+    sector_rows = [summary(x, budget) for x in sector_books]
+    sector_rows[-1]["ref"] = True
+
     stock_rows = [summary(x, budget) for x in stock_books]
     bench_rows = [summary(x, budget) for x in bench_books]
     meta = {
@@ -674,7 +697,8 @@ def main() -> None:
         "feed": "السوق المجمّع SIP" if feed == "sip" else "IEX",
         "crypto_period": crypto_period, "etf_period": etf_period,
     }
-    lines = build_report(stock_rows, stock_books + bench_books, bench_rows, crypto_rows, etf_rows, meta)
+    lines = build_report(stock_rows, stock_books + bench_books, bench_rows, crypto_rows, etf_rows, meta,
+                         sector_rows, sector_books)
     Path(__file__).resolve().parent.parent.joinpath("copy_strategies_report.md").write_text(
         "\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
