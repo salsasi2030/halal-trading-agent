@@ -48,17 +48,29 @@ class Broker:
         return {s: ok.get(s, False) for s in symbols}
 
     # ───────── البيانات ─────────
-    def daily_bars(self, symbols: list[str], days: int = 330) -> dict[str, list[tuple[str, Bar]]]:
+    def daily_bars(self, symbols: list[str], days: int = 330, feed: str = "iex",
+                   end: str | None = None) -> dict[str, list[tuple[str, Bar]]]:
         start = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=days)).strftime("%Y-%m-%d")
         out: dict[str, list[tuple[str, Bar]]] = {}
         stocks = [s for s in symbols if not is_crypto(s)]
         crypto = [s for s in symbols if is_crypto(s)]
+        extra = {"end": end} if end else {}
         for i in range(0, len(stocks), 100):
             self._collect(out, "/v2/stocks/bars", stocks[i:i + 100], start,
-                          feed="iex", adjustment="all")
+                          feed=feed, adjustment="all", **extra)
         if crypto:
-            self._collect(out, "/v1beta3/crypto/us/bars", crypto, start)
+            self._collect(out, "/v1beta3/crypto/us/bars", crypto, start, **extra)
         return out
+
+    def sip_history_ok(self) -> bool:
+        """هل يسمح الحساب المجاني بتاريخ السوق المجمّع (SIP)؟ أطول وأدق من IEX."""
+        try:
+            r = self.s.get(f"{config.DATA_BASE_URL}/v2/stocks/bars", timeout=30, params={
+                "symbols": "SPY", "timeframe": "1Day", "start": "2016-01-04",
+                "end": "2016-01-15", "feed": "sip", "adjustment": "all"})
+            return r.ok and bool((r.json().get("bars") or {}).get("SPY"))
+        except Exception:  # noqa: BLE001
+            return False
 
     def intraday_bars(self, symbols: list[str], start_iso: str,
                       timeframe: str = "5Min") -> dict[str, list[tuple[str, Bar]]]:
