@@ -1,8 +1,8 @@
 {
   "anchor_date": "2026-11-19",
   "anchor_equity": 99996.64,
-  "dt_day": "2026-12-18",
-  "dt_new_today": 15,
+  "dt_day": "2026-12-21",
+  "dt_new_today": 0,
   "last_entry_day": "2026-11-20",
   "positions": {
     "CIEN": {
@@ -38,17 +38,6 @@
       "stop": 1195.0349,
       "target": 1250.8058
     },
-    "NTAP": {
-      "atr": 9.5735,
-      "entry": 194.828,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "اختراق الافتتاح",
-      "stop": 196.5053,
-      "target": 199.6148
-    },
     "SNPS": {
       "atr": 20.06,
       "entry": 478.806,
@@ -62,12 +51,5 @@
     }
   },
   "recent_entries": [],
-  "stopped_today": [
-    "EW",
-    "TER",
-    "BSX",
-    "IDXX",
-    "WELL",
-    "A"
-  ]
+  "stopped_today": []
 }
