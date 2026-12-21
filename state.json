@@ -16,17 +16,6 @@
       "stop": 287.154,
       "target": 307.3995
     },
-    "DASH": {
-      "atr": 7.224,
-      "entry": 172.158,
-      "entry_date": "2026-12-18",
-      "filled": true,
-      "max_days": 5,
-      "mode": "dt",
-      "setup": "ارتداد VWAP",
-      "stop": 169.2684,
-      "target": 175.77
-    },
     "FIX": {
       "atr": 61.9677,
       "entry": 1219.822,
